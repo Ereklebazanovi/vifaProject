@@ -1,8 +1,7 @@
-import { useEffect, useRef } from "react";
-import { Check, Grid3X3, Instagram } from "lucide-react";
+import { Check, Grid3X3, Instagram, Play } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 import { PhoneFrame } from "../lineup/AppKit";
-import { foodPhoto, foodReel, foodReelPoster } from "../../data/marketingMedia";
+import { foodPhoto } from "../../data/marketingMedia";
 import type { MarketingLanguage, MarketingService } from "../../data/marketingServices";
 
 const profilePhotos = [10, 14, 1, 2, 13, 11, 3, 7, 9, 5, 8, 12].map(foodPhoto);
@@ -52,30 +51,20 @@ export function SponsoredPost({ language, ready }: { language: MarketingLanguage
   </div>;
 }
 
-function ProductionReel({ playing }: { playing: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (playing) {
-      video.currentTime = 0;
-      void video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [playing]);
-
-  // Same phone as the IT hub cards (bezel, island, cropped by the card's bottom edge) since 2026-11-29;
-  // the small thick-framed phone with a letterboxed video looked off.
-  return <div className="marketing-reel-device">
-    <div className="marketing-reel-bezel">
-      <div className="marketing-reel-glass">
-        <div className="marketing-reel-screen">
-          <span className="marketing-reel-island" />
-          <video ref={videoRef} src={foodReel} poster={foodReelPoster} muted playsInline preload="none" />
-        </div>
+// Hub "photos and videos" card since 2026-11-29: three real shorts from the channel, fanned out, instead
+// of one dark food reel in a phone (read as lifeless). The fan opens a little when the card is active.
+function ReelFan({ shorts, open }: { shorts: readonly string[]; open: boolean }) {
+  return <div className="marketing-reel-fan" data-open={open}>
+    {shorts.slice(0, 3).map((id, slot) => (
+      <div key={id} className="marketing-reel-card" data-slot={slot}>
+        <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt="" loading="lazy" decoding="async"
+          onError={event => {
+            const image = event.currentTarget;
+            if (image.getAttribute("src")?.endsWith("/hq720.jpg")) image.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+          }} />
+        {slot === 1 && <span className="marketing-reel-play"><Play size={16} fill="currentColor" /></span>}
       </div>
-    </div>
+    ))}
   </div>;
 }
 
@@ -131,13 +120,13 @@ function BrandBoard({ language, step }: { language: MarketingLanguage; step: num
   </div>;
 }
 
-export function MarketingScene({ service, language, step, playing = false }: {
-  service: MarketingService; language: MarketingLanguage; step: number; playing?: boolean;
+export function MarketingScene({ service, language, step, shorts = [] }: {
+  service: MarketingService; language: MarketingLanguage; step: number; shorts?: readonly string[];
 }) {
   return <div className="marketing-scene" aria-hidden="true">
     {service === "socialMedia" && <ContentPlan language={language} step={step} />}
     {service === "advertising" && <SponsoredPost language={language} ready={step >= 1} />}
-    {service === "production" && <ProductionReel playing={playing} />}
+    {service === "production" && <ReelFan shorts={shorts} open={step >= 1} />}
     {service === "branding" && <BrandBoard language={language} step={step} />}
   </div>;
 }

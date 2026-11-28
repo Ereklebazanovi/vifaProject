@@ -68,8 +68,8 @@ const marketingFaq = {
 
 type MarketingRotation = ReturnType<typeof useServiceRotation<MarketingService>>;
 
-function MarketingHubCard({ service, language, rotation }: {
-  service: MarketingService; language: MarketingLanguage; rotation: MarketingRotation;
+function MarketingHubCard({ service, language, rotation, shorts }: {
+  service: MarketingService; language: MarketingLanguage; rotation: MarketingRotation; shorts: readonly string[];
 }) {
   const active = rotation.activeProduct === service;
   const scene = useProductScene(service, {
@@ -85,8 +85,7 @@ function MarketingHubCard({ service, language, rotation }: {
       onPointerEnter={() => {
         if (!active && window.matchMedia("(hover: hover) and (pointer: fine)").matches) rotation.activate(service);
       }}>
-      <MarketingScene service={service} language={language} step={scene.exiting ? 0 : scene.step}
-        playing={active && !!scene.step && !scene.exiting && !scene.reducedMotion} />
+      <MarketingScene service={service} language={language} step={scene.exiting ? 0 : scene.step} shorts={shorts} />
     </ServiceCard>
   );
 }
@@ -117,7 +116,7 @@ export default function Marketing() {
           <div ref={rotation.gridRef} className="it-service-grid" data-active-product={rotation.activeProduct ?? "none"}
             data-turn={rotation.turn}>
             {hubCardOrder.map(service => (
-              <MarketingHubCard key={service} service={service} language={language} rotation={rotation} />
+              <MarketingHubCard key={service} service={service} language={language} rotation={rotation} shorts={shorts} />
             ))}
           </div>
         </section>

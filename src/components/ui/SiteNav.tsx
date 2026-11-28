@@ -9,13 +9,13 @@ import { PageLink } from "./PageLink";
 const labels = {
   ka: {
     nav: "მთავარი ნავიგაცია", home: "VIFA Digital, მთავარი გვერდი",
-    marketing: "მარკეტინგი", about: "ჩვენ შესახებ", blog: "ბლოგი", contact: "კონტაქტი",
+    it: "IT მომსახურება", marketing: "მარკეტინგი", about: "ჩვენ შესახებ", blog: "ბლოგი", contact: "კონტაქტი",
     consultation: "უფასო კონსულტაცია", open: "მენიუს გახსნა", close: "მენიუს დახურვა",
     switchLanguage: "Switch to English", otherLanguage: "EN", call: "დაგვირეკეთ",
   },
   en: {
     nav: "Main navigation", home: "VIFA Digital, home",
-    marketing: "Marketing", about: "About", blog: "Blog", contact: "Contact",
+    it: "IT services", marketing: "Marketing", about: "About", blog: "Blog", contact: "Contact",
     consultation: "Free consultation", open: "Open menu", close: "Close menu",
     switchLanguage: "ქართულზე გადართვა", otherLanguage: "ქა", call: "Call us",
   },
@@ -69,7 +69,7 @@ export function SiteNav({
   };
 
   const links = [
-    { to: itHref, label: "IT" },
+    { to: itHref, label: copy.it },
     { to: marketingHubHref, label: copy.marketing },
     { to: "/about", label: copy.about },
     { to: "/blog", label: copy.blog },
