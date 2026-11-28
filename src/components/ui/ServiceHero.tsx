@@ -10,10 +10,11 @@ export function ServiceHero({ id, breadcrumbs, title, description, actions, fact
   description: string;
   actions: ReactNode;
   facts?: ReactNode;
-  children: ReactNode;
+  /** The visual on the right; marketing pages leave it out (2026-11-29) and get a text-only hero. */
+  children?: ReactNode;
 }) {
   return (
-    <section className="it-section it-col it-service-hero" aria-labelledby={id}>
+    <section className={`it-section it-col it-service-hero${children ? "" : " it-service-hero--text"}`} aria-labelledby={id}>
       <div className="it-service-hero-copy">
         <Breadcrumbs items={breadcrumbs} className="it-service-breadcrumbs" />
         <SectionHeading as="h1" id={id}>{title}</SectionHeading>

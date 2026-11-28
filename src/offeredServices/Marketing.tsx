@@ -6,7 +6,7 @@ import { FaqSection } from "../components/ui/FaqSection";
 import { HubHeader } from "../components/ui/HubHeader";
 import { MarketingPage } from "../components/ui/MarketingPage";
 import { MarketingScene } from "../components/ui/MarketingScenes";
-import { MarketingWork } from "../components/ui/MarketingWork";
+import { MarketingGallery } from "../components/ui/MarketingGallery";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { ServiceCard } from "../components/ui/ServiceCard";
 import { SiteFooter } from "../components/ui/SiteFooter";
@@ -124,7 +124,7 @@ export default function Marketing() {
 
         <SocialMediaPackages language={language} whatsappHref={marketingWhatsappHref}
           title={ka ? "მარკეტინგის პაკეტები" : "Marketing packages"} />
-        <MarketingWork language={language} shorts={shorts} />
+        <MarketingGallery language={language} shorts={shorts} />
 
         <section className="it-section it-col marketing-section" aria-labelledby="marketing-channels-title">
           <SectionHeading id="marketing-channels-title">{ka ? "ჩვენი არხები" : "Our channels"}</SectionHeading>

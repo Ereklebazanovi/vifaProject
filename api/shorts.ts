@@ -7,6 +7,8 @@ const SHORTS_PLAYLIST_RSS =
 const SHORTS_TAB_URL = "https://www.youtube.com/@vifadigital2/shorts";
 
 const FALLBACK_SHORTS = [
+  "dtdveSrkuHs",
+  "G_5WlElUwPA",
   "gDKBtcuyUCY",
   "-6gz2mUbBfs",
   "zwRbx0ilnTs",

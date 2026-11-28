@@ -65,9 +65,16 @@ function ProductionReel({ playing }: { playing: boolean }) {
     }
   }, [playing]);
 
-  return <div className="marketing-scene-phone marketing-reel-phone">
-    <div className="marketing-phone-screen">
-      <video ref={videoRef} src={foodReel} poster={foodReelPoster} muted playsInline preload="none" />
+  // Same phone as the IT hub cards (bezel, island, cropped by the card's bottom edge) since 2026-11-29;
+  // the small thick-framed phone with a letterboxed video looked off.
+  return <div className="marketing-reel-device">
+    <div className="marketing-reel-bezel">
+      <div className="marketing-reel-glass">
+        <div className="marketing-reel-screen">
+          <span className="marketing-reel-island" />
+          <video ref={videoRef} src={foodReel} poster={foodReelPoster} muted playsInline preload="none" />
+        </div>
+      </div>
     </div>
   </div>;
 }

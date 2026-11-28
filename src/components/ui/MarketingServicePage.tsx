@@ -11,7 +11,6 @@ import { FaqSection } from "./FaqSection";
 import { MarketingArtifact } from "./MarketingArtifacts";
 import type { MarketingArtifactKind } from "./MarketingArtifacts";
 import { MarketingPage } from "./MarketingPage";
-import { MarketingScene } from "./MarketingScenes";
 import { MarketingServiceCard } from "./MarketingServiceCard";
 import { OtherMarketingServices } from "./OtherMarketingServices";
 import { SectionHeading } from "./SectionHeading";
@@ -56,11 +55,7 @@ export function MarketingServicePage({ service, copy, serviceType, cardArtifacts
           facts={price && <p className="marketing-service-price">{price}</p>}
           actions={<a className="it-pill-button" href={whatsappHref} target="_blank" rel="noopener noreferrer">
             <FaWhatsapp size={19} aria-hidden="true" />{ka ? "მოგვწერეთ WhatsApp-ზე" : "Message us on WhatsApp"}
-          </a>}>
-          <div className="marketing-hero-panel marketing-detail-scene">
-            <MarketingScene service={service} language={language} step={2} />
-          </div>
-        </ServiceHero>
+          </a>} />
 
         <section className="it-section it-col marketing-section" aria-labelledby="marketing-services-title">
           <SectionHeading id="marketing-services-title">{sectionTitle}</SectionHeading>

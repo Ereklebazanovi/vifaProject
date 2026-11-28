@@ -1,6 +1,6 @@
-.marketing-hub { --it-band: #fae8ee; }
+/* Neutral page band since 2026-11-29: the pink one clashed with the lime, coral, jade and rose cards. */
+.marketing-hub { --it-band: #f5f5f7; }
 
-.marketing-hero-panel { overflow: clip; border-radius: 28px; background: var(--it-product-soft); }
 .marketing-direction .marketing-service-card-header {
   background: color-mix(in srgb, var(--it-product-soft) 54%, white);
 }
@@ -9,15 +9,6 @@
 .marketing-direction .it-service-hero { padding-bottom: 44px; }
 #marketing-pricing { scroll-margin-top: 56px; }
 
-.marketing-detail-scene {
-  --marketing-detail-height: 292px;
-  display: grid;
-  min-height: var(--marketing-detail-height);
-}
-.marketing-detail-scene:has(.marketing-scene-phone) {
-  height: var(--marketing-detail-height);
-  container-type: size;
-}
 
 .marketing-scene {
   --marketing-scene-block-padding: 12px;
@@ -107,13 +98,6 @@
   background: #1d1d1f;
 }
 
-.marketing-reel-phone video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #28252a;
-}
 
 .marketing-profile-header {
   display: flex;
@@ -451,22 +435,6 @@ a.marketing-service-card:focus-visible { outline-offset: -3px; }
   .marketing-industry-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-.marketing-production-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 10px;
-  padding: 14px;
-}
-
-.marketing-production-panel img {
-  width: 100%;
-  height: 100%;
-  max-height: 360px;
-  aspect-ratio: 3 / 4;
-  border-radius: 16px;
-  object-fit: cover;
-}
 
 @media (max-width: 767px) {
   .marketing-hub .it-device-stage { height: 266px; }
@@ -485,7 +453,6 @@ a.marketing-service-card:focus-visible { outline-offset: -3px; }
 
 @media (min-width: 768px) {
   .marketing-direction :is(.marketing-section, .it-getting-started) { padding-block: 42px 50px; }
-  .marketing-detail-scene { --marketing-detail-height: 422px; }
   .marketing-hub .it-device-stage { flex: 1; height: auto; min-height: 0; }
   .marketing-hub .it-start-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .marketing-channel { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 15px; }
@@ -572,7 +539,6 @@ a.marketing-service-card:focus-visible { outline-offset: -3px; }
 }
 .marketing-plan [data-ready="true"] { opacity: 1; transform: none; }
 .marketing-plan-week [data-ready] { transform: none; }
-.marketing-detail-scene .marketing-plan { width: min(100%, 390px); padding: 18px; }
 
 @media (max-width: 420px) {
   .marketing-plan { padding: 12px; }
@@ -596,3 +562,102 @@ a.marketing-service-card:focus-visible { outline-offset: -3px; }
 
 /* Hub packages (2026-11-25): the highlighted price card stays lime, the owner's pick from the industry pages. */
 .marketing-hub #marketing-pricing { --it-product-soft: #dfe387; }
+
+/* Hub production card: the IT hub phone (300x640 bezel with an island), scaled and cropped by the card. */
+.marketing-reel-device {
+  --reel-scale: 0.45;
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: calc(300px * var(--reel-scale));
+  height: calc(640px * var(--reel-scale));
+  transform: translateX(-50%);
+}
+.marketing-reel-bezel {
+  width: 300px;
+  height: 640px;
+  padding: 1.5px;
+  border-radius: 54px;
+  background: #3a3a3c;
+  transform: scale(var(--reel-scale));
+  transform-origin: top left;
+  box-shadow: 0 24px 50px rgb(40 36 20 / 18%);
+}
+.marketing-reel-glass { width: 100%; height: 100%; padding: 10px; border-radius: 52.5px; background: #000; }
+.marketing-reel-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 43px; background: #1d1d1f; }
+.marketing-reel-island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  z-index: 2;
+  width: 92px;
+  height: 27px;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.marketing-reel-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) { .marketing-reel-device { --reel-scale: 0.56; top: 20px; } }
+@media (min-width: 900px) { .marketing-reel-device { --reel-scale: 0.62; } }
+
+/* Videos and photos rows (marketing hub and production page). */
+.marketing-gallery + .marketing-gallery { padding-top: 0; }
+.marketing-gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.marketing-gallery-nav { display: none; gap: 8px; }
+.marketing-gallery-nav button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d2d2d7;
+  border-radius: 50%;
+  background: var(--it-surface);
+  color: var(--it-text);
+  cursor: pointer;
+}
+.marketing-gallery-nav button:is(:hover, :focus-visible) { border-color: var(--it-link); color: var(--it-link); }
+.marketing-gallery-row {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.marketing-gallery-row::-webkit-scrollbar { display: none; }
+.marketing-gallery-row > li { scroll-snap-align: start; }
+.marketing-gallery-row[data-kind="videos"] > li { flex: 0 0 clamp(158px, 43vw, 236px); }
+.marketing-gallery-row[data-kind="photos"] > li { flex: 0 0 clamp(250px, 74vw, 360px); }
+.marketing-gallery-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.marketing-gallery-video { aspect-ratio: 9 / 16; background: #1d1d1f; }
+.marketing-gallery-photo { aspect-ratio: 1 / 1; background: #ece8e3; }
+.marketing-gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.marketing-gallery-item:is(:hover, :focus-visible) img { transform: scale(1.03); }
+.marketing-gallery-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: #1d1d1f;
+}
+@media (min-width: 768px) {
+  .marketing-gallery-nav { display: flex; }
+  .marketing-gallery-row { gap: 16px; margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .marketing-gallery-item img { transition: none; } }

@@ -8,7 +8,7 @@ import { FaqSection } from "../components/ui/FaqSection";
 import { MarketingArtifact } from "../components/ui/MarketingArtifacts";
 import { MarketingPage } from "../components/ui/MarketingPage";
 import { MarketingServiceCard } from "../components/ui/MarketingServiceCard";
-import { MarketingWork } from "../components/ui/MarketingWork";
+import { MarketingGallery } from "../components/ui/MarketingGallery";
 import { OtherMarketingServices } from "../components/ui/OtherMarketingServices";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { ServiceHero } from "../components/ui/ServiceHero";
@@ -16,7 +16,6 @@ import { SiteFooter } from "../components/ui/SiteFooter";
 import { SiteNav } from "../components/ui/SiteNav";
 import { WebPackageCard } from "../components/ui/WebCards";
 import { useLanguage } from "../contexts/LanguageContext";
-import { foodPhoto } from "../data/marketingMedia";
 import { marketingBreadcrumbs, marketingHubHref } from "../data/marketingServices";
 import { useShorts } from "../hooks/useShorts";
 
@@ -209,7 +208,6 @@ const productionTranslations = {
 const serviceKeys = ["photo", "video", "drone"] as const;
 const serviceIcons = { photo: Camera, video: Video, drone: Plane };
 const serviceArtifacts = { photo: "photo", video: "reel", drone: "aerial" } as const;
-const heroPhotos = [foodPhoto(11), foodPhoto(2)];
 const whatsappUrl =
   "https://wa.me/995577175132?text=" +
   encodeURIComponent("გამარჯობა, მაინტერესებს ფოტო და ვიდეო გადაღება. მსურს უფასო კონსულტაცია.");
@@ -249,12 +247,7 @@ export default function Production() {
               <FaWhatsapp size={19} aria-hidden="true" />{t("hero.cta")}
             </a>
             <CallbackLink product="production" className="it-callback" />
-          </>}>
-          <div className="marketing-production-panel marketing-hero-panel">
-            {heroPhotos.map(photo => <img key={photo.src} src={photo.src} alt={ka ? photo.altKa : photo.altEn}
-              width={photo.w} height={photo.h} decoding="async" />)}
-          </div>
-        </ServiceHero>
+          </>} />
 
         <section className="it-section it-col marketing-section" aria-labelledby="production-services-title">
           <SectionHeading id="production-services-title">{t("section.services")}</SectionHeading>
@@ -275,7 +268,7 @@ export default function Production() {
           <p className="marketing-price-note">{t("section.pricingDesc")}</p>
         </section>
 
-        <MarketingWork language={language} shorts={shorts} photoNumbers={[10, 14]} />
+        <MarketingGallery language={language} shorts={shorts} />
 
         <FaqSection title={ka ? "ხშირად დასმული კითხვები" : "Frequently asked questions"} items={[
           ...faqItems,

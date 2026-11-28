@@ -821,6 +821,11 @@ a.it-ic-slide:is(:hover, :focus-visible) .it-ic-link,
     gap: 32px;
     padding-block: 90px 70px;
   }
+  /* Marketing pages without a hero visual (2026-11-29): one text column, a little less height. */
+  .light-page .it-service-hero--text {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 72px 40px;
+  }
 }
 
 .light-page .it-other-services { padding-block: 12px 0; }
