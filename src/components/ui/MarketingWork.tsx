@@ -44,7 +44,7 @@ export function MarketingWork({ language, shorts = [], title, photoNumbers = [1,
     <section className="it-section it-col marketing-section" aria-labelledby="marketing-work-title">
       <SectionHeading id="marketing-work-title">{title ?? (ka ? "ჩვენი ნამუშევრები" : "Our work")}</SectionHeading>
       <p className="marketing-work-intro">{ka
-        ? "კერძების ფოტოები, გადაღების კადრები და მოკლე ვიდეოები."
+        ? "ფოტოები, გადაღების კადრები და მოკლე ვიდეოები."
         : "Food photography, behind-the-scenes shots and short videos."}</p>
       <div className="marketing-work-grid">
         {localFoodReel && (

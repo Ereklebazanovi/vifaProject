@@ -82,12 +82,12 @@ export function HomeWorkShowcases({ language, shorts }: { language: Language; sh
       <SectionHeading id="home-work">{ka ? "ჩვენი ნამუშევრები" : "Our work"}</SectionHeading>
       <div className="home-showcase-grid">
         <article className="home-showcase-card">
-          <h3>{ka ? "საიტები" : "Websites"}</h3>
+          <h3>{ka ? "ვებსაიტები" : "Websites"}</h3>
           <ScreenshotCarousel slides={projects} language={language} controlsLabel={ka ? "საიტის არჩევა" : "Choose a website"} />
           <PageLink to="/services/web" className="home-showcase-link">{ka ? "ყველა საიტი" : "All websites"} <span aria-hidden="true">›</span></PageLink>
         </article>
         <article className="home-showcase-card">
-          <h3>{ka ? "გადაღებები" : "Photo and video"}</h3>
+          <h3>{ka ? "ფოტოები და ვიდეოები" : "Photos and videos"}</h3>
           <ProductionShowcase language={language} shorts={shorts} />
           <PageLink to="/services/production" className="home-showcase-link">{ka ? "ყველა გადაღება" : "All photo and video work"} <span aria-hidden="true">›</span></PageLink>
         </article>

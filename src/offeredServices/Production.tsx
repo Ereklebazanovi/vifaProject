@@ -62,7 +62,7 @@ const productionFaq: Record<"ka" | "en", FAQItem[]> = {
     {
       question: "Do you shoot reels and advertising videos?",
       answer:
-        "Yes. We create social-media reels, advertising spots, corporate and product videos. The service includes filming, editing, color grading and subtitles. The reels package is ideal for Instagram and TikTok, where consistent content is the main lever for brand growth."
+        "Yes. We create social-media reels, advertising spots, corporate and product videos. The service includes filming, editing, color grading and subtitles."
     },
     {
       question: "Do you offer drone (aerial) shooting?",
@@ -101,7 +101,7 @@ const productionTranslations = {
     "hero.cta": "უფასო კონსულტაცია",
 
     "intro":
-      "VIFA Production დაგეგმავს გადაღებას, დაამუშავებს ფოტოებს და დაამონტაჟებს ვიდეოს. ფაილებს გამოსაქვეყნებლად საჭირო ფორმატში ჩაგაბარებთ.",
+      "დავგეგმავთ გადაღებას, დავამუშავებთ ფოტოებს და დავამონტაჟებთ ვიდეოს. ფაილებს გამოსაქვეყნებლად საჭირო ფორმატში ჩაგაბარებთ.",
 
     "section.services": "რას გთავაზობთ",
 
@@ -159,7 +159,7 @@ const productionTranslations = {
     "hero.cta": "Free Consultation",
 
     "intro":
-      "VIFA Production handles shooting, editing and aerial footage. We prepare the final files in the format required for your planned channels.",
+      "We handle shooting, editing and aerial footage. We prepare the final files in the format required for your planned channels.",
 
     "section.services": "What We Offer",
 

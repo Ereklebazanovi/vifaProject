@@ -140,13 +140,13 @@ export const webIndustryCopy: Record<WebIndustrySlug, {
     website: copy("ფასები, ნამუშევრები და ონლაინ ჩაწერა.", "Prices, before-and-after photos and online booking."),
     chatbot: copy("პასუხები ფასებზე და ჩაწერა მიმოწერაში.", "Price questions and bookings in chat."),
     chat: [
-      copy("კვირას 13:00-ზე მანიკურზე ჩამწერთ?", "Can I book a manicure on Sunday at 13:00?"),
+      copy("კვირას 13:00-ზე მანიკიურზე ჩამწერთ?", "Can I book a manicure on Sunday at 13:00?"),
       copy("მზადაა: კვირა, 13:00. გელოდებით!", "Done: Sunday at 13:00. See you then!"),
     ],
     packages: [
       packageCopy(copy("მომსახურებები ერთ გვერდზე.", "A service catalog."),
         copy("მომსახურებები და ფასები", "Services and prices"),
-        copy("გალერეა «მანამდე და შემდეგ»", "Before-and-after gallery"),
+        copy("გალერეა „მანამდე და შემდეგ“", "Before-and-after gallery"),
         copy("ვებსაიტი სამ ენაზე", "Website in three languages")),
       packageCopy(copy("ვიზიტების ონლაინ მართვა.", "Online appointments."),
         copy("ჩაწერა საკომისიოს გარეშე", "Commission-free bookings"),

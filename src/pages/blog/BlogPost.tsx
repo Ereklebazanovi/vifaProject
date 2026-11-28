@@ -168,7 +168,7 @@ const BlogPost = () => {
           {/* CTA */}
           <div className="ed-card mt-12 p-5 sm:p-7">
             <h2 className="mb-2 text-xl font-bold ed-ink md:text-2xl">
-              {ka ? "მზად ხართ თქვენი პროექტისთვის?" : "Ready to start your project?"}
+              {ka ? "გაქვთ შეკითხვა?" : "Have a question?"}
             </h2>
             <p className="font-georgian-body mb-5 text-[15px] leading-[1.8] ed-muted">
               {ka
@@ -176,25 +176,30 @@ const BlogPost = () => {
                 : "VIFA Digital helps with website development, digital marketing and SEO. Free consultation."}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
-                to="/services/web"
+              {/* WhatsApp first: blog readers become leads there (the global wa.me tracker logs the click). */}
+              <a
+                href={"https://wa.me/995557624243?text=" + encodeURIComponent(ka
+                  ? "გამარჯობა, ბლოგიდან გწერთ. მაინტერესებს თქვენი სერვისები."
+                  : "Hello, I'm writing from your blog. I'm interested in your services.")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="it-pill-button gap-2"
               >
-                {ka ? "ვებ დეველოპმენტი" : "Web Development"}
+                {ka ? "მოგვწერეთ WhatsApp-ში" : "Message us on WhatsApp"}
+              </a>
+              <Link
+                to="/services/web"
+                className="it-pill-button ed-secondary gap-2"
+              >
+                {ka ? "ვებსაიტები" : "Websites"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/services/marketing"
-                className="it-pill-button gap-2"
+                className="it-pill-button ed-secondary gap-2"
               >
-                {ka ? "ციფრული მარკეტინგი" : "Digital Marketing"}
+                {ka ? "მარკეტინგი" : "Marketing"}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/contact"
-                className="it-pill-button gap-2"
-              >
-                {ka ? "კონტაქტი" : "Contact"}
               </Link>
             </div>
           </div>

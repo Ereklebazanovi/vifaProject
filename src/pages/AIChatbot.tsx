@@ -136,12 +136,12 @@ const aiChatbotTranslations = {
     "faq.q3.details": "Google-ის წესების მიხედვით, ჩატბოტი დროებით შეწყვეტს მუშაობას, თუმცა თქვენი ყველა მონაცემი და სისტემის გამართვა სრულად და უსაფრთხოდ შეინახება.",
 
     "faq.q4.question": "ვებსაიტზეც შეიძლება ჩატბოტის დაყენება?",
-    "faq.q4.answer": "რა თქმა უნდა",
-    "faq.q4.details": "ვებსაიტის Live Chat Widget-ის ინტეგრაცია ხელმისაწვდომია, ზუსტად იმავე პრინციპით როგორც facebook messenger-ში.",
+    "faq.q4.answer": "დიახ.",
+    "faq.q4.details": "საიტზე ჩატის ფანჯარა ჩნდება და ბოტი იქაც ისევე პასუხობს, როგორც Facebook Messenger-ში.",
 
     "faq.q5.question": "რომელ ენებზე პასუხობს ჩატბოტი?",
     "faq.q5.answer": "ძირითადად, ქართულად და ინგლისურად.",
-    "faq.q5.details": "AI-ს აქვს მრავალენოვანი შესაძლებლობები. ჩვენ ტრენინგს ვატარებთ ძირითადად ქართულ და ინგლისურ ენებზე, მაგრამ საჭიროების შემთხვევაში, დამატებითი ენების სწავლება შესაძლებელია.",
+    "faq.q5.details": "ძირითადად ქართულად და ინგლისურად ვამზადებთ, საჭიროების შემთხვევაში კი სხვა ენებსაც ვამატებთ.",
 
     "faq.q6.question": "რა ღირს AI ჩატბოტის დამზადება?",
     "faq.q6.answer": "ერთჯერადი ღირებულება 500₾-დან.",
@@ -154,7 +154,7 @@ const aiChatbotTranslations = {
   },
   en: {
     "seo.title": "AI Chatbot for Business",
-    "seo.description": "VIFA Digital AI chatbots for Facebook, WhatsApp, and Instagram. 24/7 customer support, sales growth, and cost optimization.",
+    "seo.description": "AI chatbots for Messenger, Instagram, WhatsApp and websites. Answers customers in Georgian and English 24/7. From 500 ₾.",
 
 
     "demo.title": "Chat demo",
@@ -267,12 +267,12 @@ const aiChatbotTranslations = {
     "faq.q3.details": "According to Google's policies, the chatbot will temporarily stop working, but all your data and system configuration will be fully and securely saved.",
 
     "faq.q4.question": "Can I add the chatbot to my website?",
-    "faq.q4.answer": "Of course",
-    "faq.q4.details": "Website Live Chat Widget integration is available, operating on the exact same principle as in Facebook Messenger.",
+    "faq.q4.answer": "Yes.",
+    "faq.q4.details": "A chat window appears on your site and the bot answers there the same way it does in Facebook Messenger.",
 
     "faq.q5.question": "How many languages can the AI speak?",
     "faq.q5.answer": "Primarily, Georgian and English.",
-    "faq.q5.details": "The AI has multilingual capabilities. We primarily conduct training in Georgian and English, but training for additional languages is possible if needed.",
+    "faq.q5.details": "We set it up mainly for Georgian and English and can add other languages if you need them.",
 
     "faq.q6.question": "How much does an AI chatbot cost?",
     "faq.q6.answer": "A one-time fee from 500₾.",

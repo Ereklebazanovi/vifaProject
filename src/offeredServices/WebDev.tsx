@@ -92,7 +92,7 @@ const webDevTranslations = {
   ka: {
     "seo.webdev.title": "საიტის დამზადება - ვებსაიტი და ონლაინ მაღაზია 500₾-დან",
     "seo.webdev.description":
-      "ვებსაიტის დამზადება 500₾-დან: სავიზიტო საიტი, კორპორატიული ვებსაიტი CMS ადმინ პანელით და ონლაინ მაღაზია. უნიკალური დიზაინი, SEO ოპტიმიზაცია, SSL და უფასო ჰოსტინგი.",
+      "ვებსაიტის დამზადება 500₾-დან: სავიზიტო საიტი, კორპორატიული ვებსაიტი CMS ადმინ პანელით და ონლაინ მაღაზია. ტელეფონზე მორგებული დიზაინი, SEO ოპტიმიზაცია და SSL.",
     "webdev.hero.overline": "ვებ დეველოპმენტი",
     "webdev.hero.main_title": "ვებსაიტის დამზადება თქვენი ბიზნესისთვის.",
     "webdev.hero.description": "ვქმნით პრემიუმ კლასის ვებგვერდებს და E-commerce პლატფორმებს, რომლებიც ზრდის თქვენს გაყიდვებს.",
@@ -142,7 +142,7 @@ const webDevTranslations = {
   en: {
     "seo.webdev.title": "Website Development in Georgia - from 500₾",
     "seo.webdev.description":
-      "Website and online store development from 500₾: landing pages, corporate websites with a CMS admin panel and eCommerce. Unique design, mobile-responsive, SEO and free hosting.",
+      "Website and online store development from 500₾: landing pages, corporate websites with a CMS admin panel and eCommerce. Mobile-friendly design, SEO and SSL.",
     "webdev.hero.overline": "Web Development",
     "webdev.hero.main_title": "Website Development for Your Business.",
     "webdev.hero.description": "We build premium websites and E-commerce platforms that drive your sales and growth.",

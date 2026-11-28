@@ -151,7 +151,7 @@ export default function InventoLandingPage() {
             {features.map(({ image, title, text }) => (
               <ServiceCard key={image} variant="package" title={title[language]} body={text[language]}>
                 <div className="invento-feature-visual">
-                  <ScreenshotDetail {...inventoDetails[image]} alt="" />
+                  <ScreenshotDetail {...inventoDetails[image]} alt={`Invento WMS: ${title[language]}`} />
                 </div>
               </ServiceCard>
             ))}

@@ -98,8 +98,8 @@ export function WebIndustryContent({ slide, config, language, breadcrumbs, onLan
             {config.packages.map((tier, index) => {
               const name = ka ? tier.nameKa : tier.nameEn;
               const summary = content.packages[index];
-              const packageMessage = ka ? `გამარჯობა, მაინტერესებს ვებ-ინფრასტრუქტურის პაკეტი: "${name}"`
-                : `Hello, I am interested in the Web Infrastructure package: "${name}"`;
+              const packageMessage = ka ? `გამარჯობა, მაინტერესებს ვებსაიტის პაკეტი: "${name}"`
+                : `Hello, I am interested in the website package: "${name}"`;
               return <WebPackageCard key={tier.nameEn} title={name} price={displayIndustryPrice(tier.price, ka)} highlighted={tier.highlighted}
                 body={summary?.body[language] ?? (ka ? tier.descKa : tier.descEn)}
                 features={summary?.features.map((item) => item[language]) ?? (ka ? tier.featuresKa : tier.featuresEn).slice(0, 3)}
