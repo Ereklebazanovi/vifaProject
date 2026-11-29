@@ -15,7 +15,7 @@ type MediaSlide = { item: WorkMedia; image: string; caption: string; fallback?: 
 function ProductionShowcase({ language, shorts }: { language: Language; shorts: readonly string[] }) {
   const ka = language === "ka";
   const [selection, setSelection] = useState<WorkSelection | null>(null);
-  const photos: MediaSlide[] = [4, 13, 1, 7].map(number => {
+  const photos: MediaSlide[] = [4, 13, 10, 7].map(number => {
     const photo = foodPhoto(number);
     return {
       item: { kind: "photo", src: photo.src, label: ka ? photo.altKa : photo.altEn },
