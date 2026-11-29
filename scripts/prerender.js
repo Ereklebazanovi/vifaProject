@@ -282,6 +282,12 @@ async function run() {
         console.warn(`[prerender]   ⚠ WARNING: ${route} rendered almost-empty #root (${rootLen} chars)`);
         failures++;
       }
+      // A route that throws still renders React Router's error screen, which is long enough to pass the
+      // check above (2026-11-29: the home page shipped "Unexpected Application Error" this way).
+      if (html.includes('Unexpected Application Error')) {
+        console.error(`[prerender] ✗ ${route} rendered the error screen`);
+        failures++;
+      }
     } catch (e) {
       console.error(`[prerender] ✗ ${route} FAILED: ${e.message}`);
       failures++;
