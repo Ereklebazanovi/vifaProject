@@ -4,7 +4,7 @@ import { PhoneFrame } from "../lineup/AppKit";
 import { foodPhoto } from "../../data/marketingMedia";
 import type { MarketingLanguage, MarketingService } from "../../data/marketingServices";
 
-const profilePhotos = [10, 14, 1, 2, 13, 11, 3, 7, 9, 5, 8, 12].map(foodPhoto);
+const profilePhotos = [10, 14, 6, 2, 13, 11, 3, 7, 9, 5, 8, 12].map(foodPhoto);
 const newPost = foodPhoto(6);
 const sponsoredPhoto = foodPhoto(13);
 

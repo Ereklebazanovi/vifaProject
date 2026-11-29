@@ -47,7 +47,9 @@ for (const f of readdirSync(outDir)) if (/^\d+(-sm)?\.webp$/.test(f)) rmSync(joi
 const list = [];
 let bytes = 0;
 for (const [i, file] of files.entries()) {
-  const nn = String(i + 1).padStart(2, "0");
+  // The number comes from the file name (07-name.jpg -> 07) when it has one, so removing a photo keeps the
+  // other numbers (pages pick photos by number); files without a number are numbered by position.
+  const nn = (file.match(/^(\d+)-/)?.[1] ?? String(i + 1)).padStart(2, "0");
   const input = join(srcDir, file);
   // rotate() applies the camera's orientation, so phone photos stand the right way up.
   const large = await sharp(input).rotate().resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 80 }).toFile(join(outDir, `${nn}.webp`));

@@ -4,7 +4,7 @@ import { foodPhoto, foodReel, foodReelPoster } from "../../data/marketingMedia";
 import { SectionHeading } from "./SectionHeading";
 import { WorkLightbox, type WorkSelection } from "./WorkLightbox";
 
-export function MarketingWork({ language, shorts = [], title, photoNumbers = [1, 4], localFoodReel = false }: {
+export function MarketingWork({ language, shorts = [], title, photoNumbers = [2, 4], localFoodReel = false }: {
   language: "ka" | "en";
   shorts?: readonly string[];
   title?: string;

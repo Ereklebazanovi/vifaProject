@@ -15,7 +15,7 @@ const sites = [
   webProjects.all4kids, webProjects.geoMarti, webProjects.darchiaPartners, webProjects.adressRealty,
   webProjects.geoTechnic, webProjects.legard, webProjects.lifeStore,
 ];
-const photoNumbers = [1, 10, 11, 4, 6, 13];
+const photoNumbers = [2, 10, 11, 4, 6, 13];
 
 // The About page's work section: websites (IT), photo and video (marketing), then every reel from the channel.
 export function AboutWork({ language, shorts }: { language: Language; shorts: readonly string[] }) {
