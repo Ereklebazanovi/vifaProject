@@ -21,8 +21,8 @@ import { useServiceRotation } from "../pages/preview/useServiceRotation";
 
 const metadata = {
   ka: {
-    title: "ციფრული მარკეტინგი - SMM, რეკლამა და კონტენტი",
-    description: "სოციალური მედიის მართვა, Facebook, Instagram და Google რეკლამა, გადაღება და ბრენდინგი. გვერდების მართვა 1000 ₾-დან თვეში.",
+    title: "დიჯიტალ მარკეტინგი: SMM, რეკლამა და კონტენტი",
+    description: "დიჯიტალ (ციფრული) მარკეტინგი ბიზნესისთვის: სოციალური მედიის მართვა, Facebook, Instagram და Google რეკლამა, ფოტო და ვიდეო გადაღება, ბრენდინგი. 1000 ₾-დან თვეში.",
     keywords: "ციფრული მარკეტინგი, სოციალური მედია მართვა, SMM, Facebook რეკლამა, Instagram რეკლამა, Google Ads, ვიდეო გადაღება, ფოტოგრაფია, კონტენტის შექმნა, ბრენდინგი, მარკეტინგის სააგენტო",
   },
   en: {

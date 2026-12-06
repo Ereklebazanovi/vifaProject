@@ -146,7 +146,7 @@ export default function InventoLandingPage() {
         </ServiceHero>
 
         <section className="it-section it-col invento-section" aria-labelledby="invento-features-title">
-          <SectionHeading id="invento-features-title">{en ? "What Invento does" : "რას აკეთებს Invento"}</SectionHeading>
+          <SectionHeading id="invento-features-title">{en ? "What Invento does" : "მარაგების კონტროლი და აღრიცხვა"}</SectionHeading>
           <div className="invento-feature-grid">
             {features.map(({ image, title, text }) => (
               <ServiceCard key={image} variant="package" title={title[language]} body={text[language]}>
