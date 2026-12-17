@@ -2,7 +2,7 @@
 // the industry pages are "a website for X" and belong under the website direction.
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import { PageLink } from "../../components/ui/PageLink";
 import { ArrowUpRight } from "lucide-react";
 
 // Industry tiles: a soft color per industry and that industry's own UI moments
@@ -40,7 +40,7 @@ export function IndustryLinks() {
     <h2 className="it-h2"><span>თქვენი დარგისთვის.</span>{" "}<span className="it-tone-2">ნახეთ, რას ვაკეთებთ თქვენნაირი ბიზნესისთვის.</span></h2>
     <div ref={gridRef} className="it-industry-link-grid" data-in={inView}>
       {industries.map((industry, index) => (
-        <Link key={industry.slug} className="it-industry-tile" to={`/industry/web/${industry.slug}`}
+        <PageLink key={industry.slug} className="it-industry-tile" to={`/industry/web/${industry.slug}`}
           style={{ "--it-tile": industry.tint, "--i": index } as CSSProperties}>
           <div className="it-industry-tile-copy">
             <h3>{industry.name}</h3>
@@ -51,7 +51,7 @@ export function IndustryLinks() {
             <div className="it-industry-note it-industry-note-front"><strong>{industry.front[0]}</strong><span>{industry.front[1]}</span></div>
           </div>
           <span className="it-industry-arrow" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2.2} color="#1d1d1f" /></span>
-        </Link>
+        </PageLink>
       ))}
     </div>
   </section>;

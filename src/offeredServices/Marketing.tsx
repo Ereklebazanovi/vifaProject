@@ -22,7 +22,7 @@ import { useServiceRotation } from "../pages/preview/useServiceRotation";
 const metadata = {
   ka: {
     title: "დიჯიტალ მარკეტინგი: SMM, რეკლამა და კონტენტი",
-    description: "დიჯიტალ (ციფრული) მარკეტინგი ბიზნესისთვის: სოციალური მედიის მართვა, Facebook, Instagram და Google რეკლამა, ფოტო და ვიდეო გადაღება, ბრენდინგი. 1000 ₾-დან თვეში.",
+    description: "დიჯიტალ (ციფრული) მარკეტინგი: სოციალური მედიის მართვა, Facebook, Instagram და Google რეკლამა, ფოტო და ვიდეო გადაღება, ბრენდინგი. 1000 ₾-დან თვეში.",
     keywords: "ციფრული მარკეტინგი, სოციალური მედია მართვა, SMM, Facebook რეკლამა, Instagram რეკლამა, Google Ads, ვიდეო გადაღება, ფოტოგრაფია, კონტენტის შექმნა, ბრენდინგი, მარკეტინგის სააგენტო",
   },
   en: {

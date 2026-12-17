@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { PageLink } from "./ui/PageLink";
 
 export interface Crumb {
   /** Visible label — MUST match the BreadcrumbList schema name (Google requirement). */
@@ -34,7 +34,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = "" }) => {
   return (
     <nav aria-label="Breadcrumb" className={`relative z-10 ${className}`}>
       {parent && (
-        <Link
+        <PageLink
           to={toPath(parent.url)}
           className="breadcrumb-parent sm:hidden inline-flex items-center gap-1.5 text-xs text-white/45 hover:text-indigo-300 transition-colors duration-200"
         >
@@ -42,7 +42,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = "" }) => {
             <path d="m15 18-6-6 6-6" />
           </svg>
           {parent.name}
-        </Link>
+        </PageLink>
       )}
 
       <ol className="breadcrumb-trail hidden sm:flex flex-wrap items-center gap-2 text-sm">
@@ -69,12 +69,12 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = "" }) => {
                   {item.name}
                 </span>
               ) : (
-                <Link
+                <PageLink
                   to={toPath(item.url)}
                   className="text-white/45 hover:text-indigo-300 transition-colors duration-200"
                 >
                   {item.name}
-                </Link>
+                </PageLink>
               )}
             </li>
           );

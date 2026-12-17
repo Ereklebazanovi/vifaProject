@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../contexts/LanguageContext';
 import { siteConfig } from '../config/siteConfig';
+import { hasEnglishVersion, localizedUrl, pathWithoutLanguage } from '../i18n/routes';
 
 /** A single priced package: fixed `price` OR a `minPrice`/`maxPrice` range (GEL). */
 type OfferInput = { name: string; price?: number; minPrice?: number; maxPrice?: number; unitText?: string };
@@ -88,7 +89,9 @@ const SEO: React.FC<SEOProps> = ({
   const siteName = brandConfig.siteName;
   const defaultDescription = brandConfig.defaultDescription;
 
-  const fullTitle = title ? `${title} | ${siteName}` : siteTitle;
+  // Google cuts titles near 60 characters: the brand suffix is added only when it still fits.
+  const brandedTitle = title ? `${title} | ${siteName}` : '';
+  const fullTitle = title ? (brandedTitle.length <= 60 ? brandedTitle : title) : siteTitle;
   const metaDescription = description || defaultDescription;
   const metaKeywords = keywords || brandConfig.defaultKeywords;
   const metaImage = image || brandConfig.defaultImage;
@@ -106,12 +109,24 @@ const SEO: React.FC<SEOProps> = ({
 
   const canonicalUrl = normalizeCanonicalUrl(currentUrl.split('#')[0]);
 
-  // Canonical is ALWAYS the clean, query-stripped URL — independent of the
-  // client-side language toggle. EN is a client-only `?lang=en` state, not a
-  // distinct server-rendered route, so it must never become a canonical/alternate
-  // (doing so signals false duplicate pages to Google). Re-add hreflang only when
-  // real prerendered `/en/...` routes exist.
-  const finalCanonicalUrl = canonicalUrl.split('?')[0];
+  // Since 2026-12-17 each language has its own address: Georgian at the root, English
+  // under /en (prerendered both). Pages pass their Georgian URL; the canonical follows the
+  // language being shown, and hreflang links the two versions (x-default = Georgian).
+  // The blog and the 404 are Georgian only, so they get no English alternate.
+  const basePath = pathWithoutLanguage(new URL(canonicalUrl.split('?')[0]).pathname);
+  const withEnglish = hasEnglishVersion(basePath) && !noindex;
+  const georgianUrl = localizedUrl(basePath, 'ka');
+  const englishUrl = localizedUrl(basePath, 'en');
+  const finalCanonicalUrl = isKa || !withEnglish ? georgianUrl : englishUrl;
+  const languageUrl = (url: string) => {
+    if (isKa) return url;
+    try {
+      const path = new URL(url, brandBaseUrl).pathname;
+      return hasEnglishVersion(path) ? localizedUrl(path, 'en') : url;
+    } catch {
+      return url;
+    }
+  };
 
   const fullImageUrl = metaImage.startsWith('http')
     ? metaImage
@@ -275,7 +290,7 @@ const SEO: React.FC<SEOProps> = ({
         '@type': 'ListItem',
         position: i + 1,
         name: b.name,
-        item: b.url
+        item: languageUrl(b.url)
       }))
     }
     : null;
@@ -445,8 +460,10 @@ const SEO: React.FC<SEOProps> = ({
       {/* Canonical URL */}
       <link rel="canonical" href={finalCanonicalUrl} />
 
-      {/* No hreflang alternates: EN is a client-only state, not a distinct route.
-          Re-add ka/en/x-default once real prerendered /en/... routes exist. */}
+      {/* Both language versions of this page; Georgian is the default for everyone else. */}
+      {withEnglish && <link rel="alternate" hrefLang="ka" href={georgianUrl} />}
+      {withEnglish && <link rel="alternate" hrefLang="en" href={englishUrl} />}
+      {withEnglish && <link rel="alternate" hrefLang="x-default" href={georgianUrl} />}
 
       {/* Preconnect for performance */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />

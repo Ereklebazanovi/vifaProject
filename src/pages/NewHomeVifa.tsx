@@ -13,11 +13,11 @@ import "./preview/hubSections.css";
 const metadata = {
   ka: {
     title: "ციფრული სააგენტო - საიტის დამზადება, მარკეტინგი, AI ჩატბოტი",
-    description: "VIFA Digital - ციფრული სააგენტო თბილისში: საიტის დამზადება, ციფრული მარკეტინგი, ფოტო და ვიდეო გადაღება, AI ჩატბოტები და საწყობის პროგრამა. უფასო კონსულტაცია თქვენი ბიზნესისთვის.",
+    description: "VIFA Digital, ციფრული სააგენტო თბილისში: საიტის დამზადება, მარკეტინგი, ფოტო და ვიდეო გადაღება, AI ჩატბოტები და საწყობის პროგრამა. უფასო კონსულტაცია.",
   },
   en: {
-    title: "Digital Agency in Georgia - Web Development, Marketing, AI Chatbots",
-    description: "VIFA Digital is a digital agency in Tbilisi: website development, digital marketing, photo and video production, AI chatbots and warehouse software. Free consultation.",
+    title: "Digital Agency in Georgia: Websites, Marketing, AI Chatbots",
+    description: "VIFA Digital, a digital agency in Tbilisi: website development, digital marketing, photo and video, AI chatbots and inventory software. Free consultation.",
   },
 };
 

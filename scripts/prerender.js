@@ -49,6 +49,13 @@ for (const s of INDUSTRY_SERVICES)
 // The IT hub (public since 2026-11-21; /preview/it redirects here in vercel.json).
 ROUTES.push('/it');
 
+// English versions under /en (since 2026-12-17): every page above except the 404.
+// The blog is Georgian only (src/i18n/routes.ts hasEnglishVersion keeps the same rule).
+const hasEnglish = (route) => !/^\/(blog|404|studio|preview|api)(\/|$)/.test(route);
+for (const route of [...ROUTES]) {
+  if (hasEnglish(route)) ROUTES.push(route === '/' ? '/en' : `/en${route}`);
+}
+
 // Blog posts live in Firestore. At build time we fetch the published slugs via the
 // Firestore REST API and prerender each /blog/<slug> so crawlers get static HTML.
 const FIREBASE_PROJECT = 'vifa-project';
@@ -129,6 +136,36 @@ function injectBlogSitemap(posts) {
   xml = xml.replace('</urlset>', `${block}</urlset>`);
   writeFileSync(sitemapPath, xml, 'utf-8');
   console.log(`[prerender] sitemap: injected /blog + ${posts.length} post URL(s)`);
+}
+
+// Every Georgian page that has an English version gets hreflang alternates in the sitemap,
+// and the English page gets its own <url> entry with the same alternates.
+function addLanguageAlternates() {
+  const sitemapPath = join(distDir, 'sitemap.xml');
+  if (!existsSync(sitemapPath)) return;
+  let xml = readFileSync(sitemapPath, 'utf-8');
+  if (xml.includes('hreflang=')) return; // already done
+  const site = 'https://vifadigital.ge';
+  let added = 0;
+  xml = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc || !loc.startsWith(site)) return block;
+    const path = loc.slice(site.length) || '/';
+    if (!hasEnglish(path)) return block;
+    const enLoc = `${site}${path === '/' ? '/en' : `/en${path}`}`;
+    const links = [
+      `    <xhtml:link rel="alternate" hreflang="ka" href="${loc}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${loc}"/>`,
+    ].join('\n');
+    const withLinks = block.replace('</url>', `${links}\n  </url>`);
+    added++;
+    return `${withLinks}\n  ${withLinks.replace(`<loc>${loc}</loc>`, `<loc>${enLoc}</loc>`)}`;
+  });
+  xml = xml.replace(/<urlset([^>]*)>/, (tag, attrs) =>
+    attrs.includes('xmlns:xhtml') ? tag : `<urlset${attrs} xmlns:xhtml="http://www.w3.org/1999/xhtml">`);
+  writeFileSync(sitemapPath, xml, 'utf-8');
+  console.log(`[prerender] sitemap: ${added} page(s) with English versions and hreflang`);
 }
 
 const MIME = {
@@ -301,6 +338,7 @@ async function run() {
 
   // Add /blog + post URLs to the deployed sitemap.
   injectBlogSitemap(blogPosts);
+  addLanguageAlternates();
 
   console.log(`[prerender] done. ${ROUTES.length - failures}/${ROUTES.length} routes OK.`);
   if (failures > 0) process.exitCode = 1;

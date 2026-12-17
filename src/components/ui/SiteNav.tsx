@@ -5,6 +5,7 @@ import { siteConfig } from "../../config/siteConfig";
 import { itHref as defaultItHref } from "../../data/itServices";
 import { marketingHubHref } from "../../data/marketingServices";
 import { PageLink } from "./PageLink";
+import { pathWithoutLanguage } from "../../i18n/routes";
 
 const labels = {
   ka: {
@@ -32,7 +33,8 @@ interface SiteNavProps {
 export function SiteNav({
   consultationHref, itHref = defaultItHref, activeLink, language = "ka", onLanguageToggle,
 }: SiteNavProps) {
-  const { pathname } = useLocation();
+  // Compare pages by their Georgian path, so the current link is marked on /en pages too.
+  const pathname = pathWithoutLanguage(useLocation().pathname);
   const copy = labels[language];
   const phone = (activeLink ?? pathname) === marketingHubHref ? siteConfig.marketingPhone : siteConfig.phone;
   const panelId = useId();

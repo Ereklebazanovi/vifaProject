@@ -238,9 +238,9 @@ export type AppText = (typeof app)["ka"];
 
 export const page = {
   ka: {
-    seoTitle: "LineUp: სპორტული აკადემიის მართვის აპლიკაცია | გადახდები, დასწრება, მშობლები",
+    seoTitle: "LineUp: სპორტული აკადემიის მართვის აპლიკაცია",
     seoDescription:
-      "სპორტული აკადემიის აპლიკაცია მენეჯერის, მწვრთნელისა და მშობლისთვის. გადახდების აღრიცხვა თვეების მიხედვით, დასწრება 10 წამში, შეფასებები და შეტყობინებები მშობლებს. ფეხბურთის, კალათბურთისა და სხვა სპორტის აკადემიებისთვის.",
+      "სპორტული აკადემიის აპლიკაცია მენეჯერის, მწვრთნელისა და მშობლისთვის: გადახდები, დასწრება 10 წამში, შეფასებები და შეტყობინებები მშობლებს.",
     seoKeywords:
       "სპორტული აკადემიის მართვა, აკადემიის აპლიკაცია, ფეხბურთის აკადემიის პროგრამა, კალათბურთის აკადემია, დასწრების აღრიცხვა, გადახდების აღრიცხვა, მშობლების აპლიკაცია, მწვრთნელის აპლიკაცია, სპორტული სკოლის პროგრამა, LineUp",
     kicker: "ფეხბურთის, კალათბურთის და სხვა აკადემიებისთვის",
@@ -325,9 +325,9 @@ export const page = {
     finalText: "მოგვწერეთ და მოკლე ზარში გაჩვენებთ, როგორ იმუშავებს LineUp თქვენს გუნდებზე.",
   },
   en: {
-    seoTitle: "LineUp: Sports Academy Management App | Payments, Attendance, Parents",
+    seoTitle: "LineUp: Sports Academy Management App",
     seoDescription:
-      "A sports academy app for managers, coaches and parents. Monthly payment tracking, attendance in 10 seconds, player ratings and notifications to parents. For football, basketball and other sports academies.",
+      "A sports academy app for managers, coaches and parents: monthly payments, attendance in 10 seconds, player ratings and notifications to parents.",
     seoKeywords:
       "sports academy management, academy app, football academy software, basketball academy, attendance tracking, payment tracking, parent app, coach app, sports school software, LineUp",
     kicker: "For football, basketball and other academies",

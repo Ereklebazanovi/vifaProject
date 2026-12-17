@@ -765,7 +765,7 @@ export const industryData: Record<string, Record<string, IndustryConfig>> = {
         },
       ],
       packages: beautyWebPackages,
-      seoTitleKa: "სალონის ვებსაიტის დამზადება: ესთეტიკისა და სილამაზის ცენტრებისთვის",
+      seoTitleKa: "სალონის ვებსაიტის დამზადება სილამაზის ცენტრებისთვის",
       seoTitleEn: "Beauty Salon Website Development: Booking & Catalog",
       seoDescriptionKa:
         "სილამაზის სალონისა და ესთეტიკის ცენტრის ვებსაიტის დამზადება ონლაინ ჩაწერით, Before/After გალერეით და 0% საკომისიოთი. ფასი 700₾-დან. უფასო კონსულტაცია.",
@@ -893,10 +893,10 @@ export const industryData: Record<string, Record<string, IndustryConfig>> = {
         },
       ],
       packages: tourismWebPackages,
-      seoTitleKa: "სასტუმროს საიტის დამზადება: პირდაპირი ჯავშნები საკომისიოს გარეშე",
+      seoTitleKa: "სასტუმროს საიტის დამზადება: ჯავშნები საკომისიოს გარეშე",
       seoTitleEn: "Hotel Website Development: Direct Bookings, No Commission",
       seoDescriptionKa:
-        "სასტუმროს საიტის დამზადება და ვებსაიტი კალენდარული ჯავშნის ფორმით, მრავალენოვანი ინტერფეისითა და SEO ოპტიმიზაციით. მიიღეთ პირდაპირი ჯავშნები. ფასი 700₾-დან.",
+        "სასტუმროს საიტის დამზადება კალენდარული ჯავშნის ფორმით, მრავალენოვანი ინტერფეისითა და SEO ოპტიმიზაციით. მიიღეთ პირდაპირი ჯავშნები. ფასი 700₾-დან.",
       seoDescriptionEn:
         "Hotel website development with a calendar booking form, multilingual interface and SEO. Get direct bookings without commissions. From 700₾.",
       introKa:
@@ -1020,7 +1020,7 @@ heroSublineKa: "თანამედროვე პლატფორმებ
         },
       ],
       packages: legalFinanceWebPackages, // <-- აქ ვუკავშირებთ ჩვენს ახალ 2-პაკეტიან მასივს
-      seoTitleKa: "იურიდიული კომპანიის საიტის დამზადება: ადვოკატებისა და ფინანსისტებისთვის",
+      seoTitleKa: "იურიდიული და საფინანსო კომპანიის საიტის დამზადება",
       seoTitleEn: "Law Firm Website Development: Legal & Finance",
       seoDescriptionKa:
         "იურიდიული და საფინანსო კომპანიის კორპორატიული საიტის დამზადება: დახურული კლიენტთა პორტალი, უსაფრთხო დოკუმენტბრუნვა და CMS. ფასი 700₾-დან.",

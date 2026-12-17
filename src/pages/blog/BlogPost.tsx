@@ -1,6 +1,7 @@
 import { EditorialPage } from "../../components/ui/EditorialPage";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { PageLink } from "../../components/ui/PageLink";
 import DOMPurify from "dompurify";
 import { ArrowRight } from "lucide-react";
 import SEO from "../../components/SEO";
@@ -81,9 +82,9 @@ const BlogPost = () => {
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
             {ka ? "სტატია ვერ მოიძებნა" : "Article not found"}
           </h1>
-          <Link to="/blog" className="it-pill-button">
+          <PageLink to="/blog" className="it-pill-button">
             {ka ? "ბლოგზე დაბრუნება" : "Back to blog"}
-          </Link>
+          </PageLink>
         </div>
       </EditorialPage>
     );
@@ -187,20 +188,20 @@ const BlogPost = () => {
               >
                 {ka ? "მოგვწერეთ WhatsApp-ში" : "Message us on WhatsApp"}
               </a>
-              <Link
+              <PageLink
                 to="/services/web"
                 className="it-pill-button ed-secondary gap-2"
               >
                 {ka ? "ვებსაიტები" : "Websites"}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
+              </PageLink>
+              <PageLink
                 to="/services/marketing"
                 className="it-pill-button ed-secondary gap-2"
               >
                 {ka ? "მარკეტინგი" : "Marketing"}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </PageLink>
             </div>
           </div>
         </article>
@@ -215,13 +216,13 @@ const BlogPost = () => {
                 <BlogCard key={relatedPost.id} post={relatedPost} language={currentLanguage} headingAs="h3" />
               ))}
             </div>
-            <Link
+            <PageLink
               to="/blog"
               className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold ed-accent hover:underline"
             >
               {ka ? "ყველა სტატია" : "All articles"}
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </PageLink>
           </section>
         )}
       </div>

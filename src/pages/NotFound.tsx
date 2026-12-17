@@ -1,6 +1,6 @@
 import { EditorialPage } from "../components/ui/EditorialPage";
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { PageLink } from "../components/ui/PageLink";
 import { FaHome, FaArrowLeft, FaSearch, FaPhone } from "react-icons/fa";
 import SEO from "../components/SEO";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -42,13 +42,13 @@ const NotFound: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap justify-center gap-4 mb-12">
-              <Link
+              <PageLink
                 to="/"
                 className="it-pill-button gap-2"
               >
                 <FaHome />
                 <span>{en ? "Home" : "მთავარი გვერდი"}</span>
-              </Link>
+              </PageLink>
 
               <button
                 onClick={() => window.history.back()}
@@ -58,13 +58,13 @@ const NotFound: React.FC = () => {
                 <span>{en ? "Go back" : "უკან დაბრუნება"}</span>
               </button>
 
-              <Link
+              <PageLink
                 to="/contact"
                 className="it-pill-button ed-secondary gap-2"
               >
                 <FaPhone />
                 <span>{en ? "Contact" : "კონტაქტი"}</span>
-              </Link>
+              </PageLink>
             </div>
 
             {/* Search Suggestion */}
@@ -79,26 +79,26 @@ const NotFound: React.FC = () => {
                 {en ? "You may be interested in:" : "შესაძლოა გაინტერესებდეთ:"}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link
+                <PageLink
                   to="/it"
                   className="ed-link"
                 >
                   {en ? "IT services" : "IT მომსახურება"}
-                </Link>
+                </PageLink>
                 <span className="ed-muted">•</span>
-                <Link
+                <PageLink
                   to="/services/marketing"
                   className="ed-link"
                 >
                   {en ? "Marketing" : "მარკეტინგი"}
-                </Link>
+                </PageLink>
                 <span className="ed-muted">•</span>
-                <Link
+                <PageLink
                   to="/about"
                   className="ed-link"
                 >
                   {en ? "About us" : "ჩვენ შესახებ"}
-                </Link>
+                </PageLink>
               </div>
             </div>
 

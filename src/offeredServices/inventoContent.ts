@@ -100,7 +100,7 @@ export const inventoFaq: Record<"ka" | "en", FAQItem[]> = {
 export const inventoTranslations = {
   ka: {
     "seo.invento.title": "მარაგების მართვის პროგრამა და საწყობის აღრიცხვა - Invento WMS 79₾-დან",
-    "seo.invento.description": "საწყობისა და მაღაზიის აღრიცხვის პროგრამა: მარაგების კონტროლი, საქონლის და ნაშთების აღრიცხვა, ინვენტარიზაცია, შეკვეთის გატარება 10 წამში, ინვოისები და ფინანსური რეპორტინგი. ფასი 79₾-დან, 7 დღე უფასოდ.",
+    "seo.invento.description": "საწყობისა და მაღაზიის პროგრამა: მარაგების კონტროლი, ნაშთების აღრიცხვა, ინვენტარიზაცია, შეკვეთა 10 წამში, ინვოისები. 79₾-დან, 7 დღე უფასოდ.",
     "seo.invento.keywords": "საწყობის პროგრამა, საწყობის აღრიცხვის პროგრამა, მაღაზიის აღრიცხვის პროგრამა, მაღაზიის პროგრამა, საქონლის აღრიცხვის პროგრამა, ნაშთების აღრიცხვა, სკლადის პროგრამა, საწყობის მართვის სისტემა, WMS სისტემა, მარაგების მართვა, მარაგების აღრიცხვა, ინვენტარიზაციის პროგრამა, გაყიდვების აღრიცხვა, შეკვეთების მართვა, instagram გაყიდვები, facebook კომერცია",
 
     "feature2.desc": "საკურიერო სტიკერების ბეჭდვა (76x92მმ) ერთი ღილაკით. სტატუსების ავტომატური განახლება.",
@@ -122,7 +122,7 @@ export const inventoTranslations = {
   },
   en: {
     "seo.invento.title": "Warehouse Management Software Invento WMS - from 79₾",
-    "seo.invento.description": "Warehouse and inventory management software for business: real-time stock tracking, order processing in 10 seconds, invoicing and financial reporting. From 79₾/month, 7-day free trial.",
+    "seo.invento.description": "Inventory management software: real-time stock tracking, orders in 10 seconds, invoices and financial reports. From 79₾/month, 7-day free trial.",
     "seo.invento.keywords": "warehouse management software, WMS system, inventory management, inventory tracking, stock management, sales management, instagram sales, facebook commerce, online business, digital invoicing",
 
     "feature2.desc": "One-click courier label printing (76x92mm). Automated status updates.",

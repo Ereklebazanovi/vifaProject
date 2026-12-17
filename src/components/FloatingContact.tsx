@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "../contexts/LanguageContext";
+import { pathWithoutLanguage } from "../i18n/routes";
 
 // Routes that already have their own persistent contact UI (or shouldn't show one).
 const HIDDEN_PREFIXES = ["/inventowms", "/studio"];
@@ -24,7 +25,8 @@ const MESSAGE_BY_PREFIX: [string, string][] = [
 ];
 const DEFAULT_MESSAGE = "გამარჯობა, დავინტერესდი თქვენი სერვისებით.";
 
-export const whatsappUrlFor = (pathname: string) => {
+export const whatsappUrlFor = (path: string) => {
+  const pathname = pathWithoutLanguage(path);
   const match = MESSAGE_BY_PREFIX.find(([prefix]) => pathname.startsWith(prefix));
   const text = match ? match[1] : DEFAULT_MESSAGE;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -47,7 +49,7 @@ const FloatingContact: React.FC<{ whatsappHref?: string }> = ({ whatsappHref }) 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const hidden = !whatsappHref && HIDDEN_PREFIXES.some((p) => location.pathname.startsWith(p));
+  const hidden = !whatsappHref && HIDDEN_PREFIXES.some((p) => pathWithoutLanguage(location.pathname).startsWith(p));
   if (hidden) return null;
 
   const label = currentLanguage === "ka" ? "მოგვწერეთ WhatsApp-ში" : "Message us on WhatsApp";

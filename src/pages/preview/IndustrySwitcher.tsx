@@ -1,7 +1,7 @@
 // Parked for the industry page template (REDESIGN_PLAN §2.D).
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Link } from "react-router-dom";
+import { PageLink } from "../../components/ui/PageLink";
 import { industryData } from "../../data/industryData";
 import { IndustryStage } from "./IndustryStage";
 
@@ -98,7 +98,7 @@ export function IndustrySwitcher() {
             <div className="it-industry-actions">
               <a className="it-pill-button" href={`https://wa.me/995557624243?text=${encodeURIComponent(industry.message)}`} target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>მოგვწერეთ</a>
               {industry.slug === "other" ? <a className="it-more-link" href="#services" tabIndex={active ? 0 : -1}>{industry.detail}</a>
-                : <Link className="it-more-link" to={industry.slug === "academy" ? "/lineup" : `/industry/web/${industry.slug}`} tabIndex={active ? 0 : -1}>{industry.detail}</Link>}
+                : <PageLink className="it-more-link" to={industry.slug === "academy" ? "/lineup" : `/industry/web/${industry.slug}`} tabIndex={active ? 0 : -1}>{industry.detail}</PageLink>}
             </div>
           </article>;
         })}

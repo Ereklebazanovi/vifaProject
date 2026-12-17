@@ -44,7 +44,8 @@ export function ServiceCard({
         {facts && <p className="it-card-facts">{facts}</p>}
         {!showcase && body && <p className="it-card-body">{body}</p>}
       </div>
-      {showcase ? <div className="it-device-stage">{children}</div> : children}
+      {/* data-nosnippet: the mock screens (demo site text, "Sponsored", phone clock) are not page content. */}
+      {showcase ? <div className="it-device-stage" data-nosnippet="">{children}</div> : children}
       {showcase && to && <span className="it-card-arrow" aria-hidden="true">
         <ArrowUpRight size={18} strokeWidth={2.2} color="#1d1d1f" />
       </span>}

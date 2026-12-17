@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { PageLink } from "./PageLink";
 import type { ReactNode } from "react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -79,7 +79,7 @@ export function HowWeStart({
       <a className="it-pill-button" href={whatsappHref} target="_blank" rel="noopener noreferrer">
         {en ? "Free consultation" : "უფასო კონსულტაცია"}
       </a>
-      <Link className="it-more-link" to="/contact">{en ? "Contact form ›" : "საკონტაქტო ფორმა ›"}</Link>
+      <PageLink className="it-more-link" to="/contact">{en ? "Contact form ›" : "საკონტაქტო ფორმა ›"}</PageLink>
     </div>}
   </section>;
 }

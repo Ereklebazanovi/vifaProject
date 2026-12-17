@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { PageLink } from "./PageLink";
 import { SectionHeading } from "./SectionHeading";
 import "./contactBlock.css";
 
@@ -31,7 +31,7 @@ export function ContactBlock({ whatsappHref, language = "ka", title, secondary, 
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="it-pill-button">
             {en ? "Message us on WhatsApp" : "მოგვწერეთ WhatsApp-ზე"}
           </a>
-          {children ?? <Link to="/contact" className="it-more-link">{en ? "Contact form ›" : "საკონტაქტო ფორმა ›"}</Link>}
+          {children ?? <PageLink to="/contact" className="it-more-link">{en ? "Contact form ›" : "საკონტაქტო ფორმა ›"}</PageLink>}
         </div>
       </div>
     </section>
