@@ -8,7 +8,9 @@ import "./chatbotTry.css";
 // (instructions in api/_lib/demoBot.ts, served by api/demo-chat.ts).
 
 type Language = "ka" | "en";
-type Turn = { role: "user" | "assistant"; content: string; whatsapp?: boolean };
+// whatsapp: error or limit, the link replaces the answer. offer: shown once, under the second real
+// answer, for people who already saw the bot work (2026-12-18).
+type Turn = { role: "user" | "assistant"; content: string; whatsapp?: boolean; offer?: boolean };
 
 const copy = {
   ka: {
@@ -21,6 +23,8 @@ const copy = {
     send: "გაგზავნა",
     note: "საუბარი ინახება ბოტის გასაუმჯობესებლად. პირადი მონაცემები არ ჩაწეროთ.",
     whatsapp: "მოგვწერეთ WhatsApp-ზე",
+    offer: "გინდათ ასეთი ბოტი? მოგვწერეთ WhatsApp-ზე",
+    offerMessage: "გამარჯობა, ჩატბოტის დემო ვცადე საიტზე და მსგავსი ბოტი მაინტერესებს.",
     limit: "დღეისთვის დემოს ლიმიტი ამოიწურა. დანარჩენზე სიამოვნებით გიპასუხებთ WhatsApp-ზე, კონსულტაცია უფასოა.",
     unavailable: "ახლა ვერ გიპასუხებთ, ტექნიკური შეფერხებაა. მოგვწერეთ WhatsApp-ზე და გუნდი მალე გიპასუხებთ.",
   },
@@ -34,6 +38,8 @@ const copy = {
     send: "Send",
     note: "Chats are saved to improve the bot. Please don't share personal details.",
     whatsapp: "Message us on WhatsApp",
+    offer: "Want a bot like this? Message us on WhatsApp",
+    offerMessage: "Hi, I tried the chatbot demo on your website and I'm interested in a similar bot.",
     limit: "The demo limit for today is reached. We'll gladly answer the rest on WhatsApp, the consultation is free.",
     unavailable: "I can't answer right now because of a technical issue. Message us on WhatsApp and the team will reply soon.",
   },
@@ -101,7 +107,10 @@ export function ChatbotTry({ language, whatsappHref }: { language: Language; wha
       });
       const data = await response.json().catch(() => ({})) as { reply?: string; error?: string };
       if (response.ok && data.reply) {
-        setTurns((previous) => [...previous, { role: "assistant", content: data.reply! }]);
+        setTurns((previous) => {
+          const answered = previous.filter((turn) => turn.role === "assistant" && !turn.whatsapp).length;
+          return [...previous, { role: "assistant", content: data.reply!, offer: answered === 1 }];
+        });
       } else {
         const limited = response.status === 429;
         setTurns((previous) => [...previous, { role: "assistant", content: limited ? text.limit : text.unavailable, whatsapp: true }]);
@@ -138,6 +147,10 @@ export function ChatbotTry({ language, whatsappHref }: { language: Language; wha
               <p className="chatbot-try-bubble" data-bot={turn.role === "assistant"}>{turn.content}</p>
               {turn.whatsapp && <a className="chatbot-try-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp aria-hidden="true" />{text.whatsapp}
+              </a>}
+              {turn.offer && <a className="chatbot-try-whatsapp" href={`https://wa.me/995557624243?text=${encodeURIComponent(text.offerMessage)}`}
+                target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp aria-hidden="true" />{text.offer}
               </a>}
             </div>
           ))}

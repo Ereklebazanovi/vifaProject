@@ -574,6 +574,17 @@ html.ka .light-page * {
   text-decoration: underline;
 }
 
+/* Links inside running text (FAQ answers, notes), same blue as .it-more-link. */
+.it-faq-answer a,
+.web-consultation-note a {
+  color: var(--it-link);
+}
+
+.it-faq-answer a:hover,
+.web-consultation-note a:hover {
+  text-decoration: underline;
+}
+
 /* Footer */
 .it-footer {
   margin-top: 48px;

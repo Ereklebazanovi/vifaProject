@@ -7,6 +7,7 @@ import { ContactBlock } from "../components/ui/ContactBlock";
 import { FaqSection } from "../components/ui/FaqSection";
 import { IndustryCarousel } from "../components/ui/IndustryCarousel";
 import { LightPage } from "../components/ui/LightPage";
+import { PageLink } from "../components/ui/PageLink";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { ServiceHero } from "../components/ui/ServiceHero";
 import { SiteFooter } from "../components/ui/SiteFooter";
@@ -90,9 +91,9 @@ const webDevFaq: Record<"ka" | "en", FAQItem[]> = {
 
 const webDevTranslations = {
   ka: {
-    "seo.webdev.title": "საიტის დამზადება - ვებსაიტი და ონლაინ მაღაზია 500₾-დან",
+    "seo.webdev.title": "საიტის დამზადება 500₾-დან, ონლაინ მაღაზია 1400₾-დან",
     "seo.webdev.description":
-      "ვებ საიტის დამზადება და შექმნა 500₾-დან: სავიზიტო საიტი, კორპორატიული ვებსაიტი მართვის პანელით და ონლაინ მაღაზია. SEO ოპტიმიზაცია და SSL.",
+      "ვებ საიტის დამზადება და შექმნა 500₾-დან: სავიზიტო და კორპორატიული საიტი მართვის პანელით. ონლაინ მაღაზია 1400₾-დან. SEO ოპტიმიზაცია და SSL.",
     "webdev.hero.overline": "ვებ დეველოპმენტი",
     "webdev.hero.main_title": "ვებსაიტის დამზადება თქვენი ბიზნესისთვის.",
     "webdev.hero.description": "ვქმნით პრემიუმ კლასის ვებგვერდებს და E-commerce პლატფორმებს, რომლებიც ზრდის თქვენს გაყიდვებს.",
@@ -142,7 +143,7 @@ const webDevTranslations = {
   en: {
     "seo.webdev.title": "Website Development in Georgia - from 500₾",
     "seo.webdev.description":
-      "Website and online store development from 500₾: landing pages, corporate websites with a CMS and eCommerce. Mobile-friendly design, SEO and SSL.",
+      "Website development from 500₾: landing pages and corporate websites with a CMS. Online stores from 1400₾. Mobile-friendly design, SEO and SSL.",
     "webdev.hero.overline": "Web Development",
     "webdev.hero.main_title": "Website Development for Your Business.",
     "webdev.hero.description": "We build premium websites and E-commerce platforms that drive your sales and growth.",
@@ -277,7 +278,8 @@ export default function WebDev() {
               );
             })}
           </div>
-          <p className="web-consultation-note">{t("webdev.pricing.consultation")}</p>
+          <p className="web-consultation-note">{t("webdev.pricing.consultation")}
+            {!en && <>. ნახეთ, <PageLink to="/blog/ra-girs-vebsaitis-damzadeba-fasebi-2026">რისგან შედგება ვებსაიტის ფასი</PageLink>.</>}</p>
         </section>
 
         <section className="it-section it-col web-portfolio" aria-labelledby="web-portfolio-title">

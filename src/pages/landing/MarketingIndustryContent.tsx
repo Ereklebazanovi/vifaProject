@@ -1,6 +1,7 @@
 import { CalendarDays, Camera, Megaphone, Palette } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import type { Crumb } from "../../components/Breadcrumbs";
+import CallbackLink from "../../components/CallbackLink";
 import { ContactBlock } from "../../components/ui/ContactBlock";
 import { FaqSection } from "../../components/ui/FaqSection";
 import { getIndustryShowcases, type IndustryShowcase } from "../../components/ui/industryShowcases";
@@ -145,7 +146,9 @@ export function MarketingIndustryContent({ config, slide, language, breadcrumbs,
             ))}
           </ul>
         </nav>
-        <ContactBlock whatsappHref={whatsappHref} language={language} />
+        <ContactBlock whatsappHref={whatsappHref} language={language}>
+          <CallbackLink product="marketing" className="it-callback" />
+        </ContactBlock>
       </main>
       <SiteFooter language={language} />
     </LightPage>

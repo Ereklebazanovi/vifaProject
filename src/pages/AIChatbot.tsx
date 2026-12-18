@@ -93,7 +93,7 @@ const aiChatbotTranslations = {
     "admin.mock.row2.v": "10:00-20:00",
 
 
-    "pricing.title": "ფასი და ყოველთვიური ხარჯი",
+    "pricing.title": "რა ღირს AI ბოტის დამზადება და მომსახურება?",
     "pricing.investment.title": "გაშვება",
     "pricing.investment.price": "500₾-დან",
     "pricing.investment.priceNote": "ერთჯერადი საფასური.",
@@ -224,7 +224,7 @@ const aiChatbotTranslations = {
     "admin.mock.row2.v": "10:00-20:00",
 
 
-    "pricing.title": "Price and Monthly Cost",
+    "pricing.title": "What does an AI chatbot cost to build and run?",
     "pricing.investment.title": "Launch",
     "pricing.investment.price": "From 500₾",
     "pricing.investment.priceNote": "One-time fee.",

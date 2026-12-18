@@ -1,9 +1,11 @@
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import CallbackLink from "../components/CallbackLink";
 import SEO from "../components/SEO";
 import { ContactBlock } from "../components/ui/ContactBlock";
 import { FaqSection } from "../components/ui/FaqSection";
 import { LightPage } from "../components/ui/LightPage";
+import { PageLink } from "../components/ui/PageLink";
 import { ScreenshotCarousel } from "../components/ui/ScreenshotCarousel";
 import { ScreenshotDetail } from "../components/ui/ScreenshotDetail";
 import { SectionHeading } from "../components/ui/SectionHeading";
@@ -94,12 +96,19 @@ export default function InventoLandingPage() {
   const questions = inventoFaq[language];
   const faqOrder = [1, 0, 2, 3, 4, 5, 6, 7, 8];
   const faqForSchema = faqOrder.map((index) => questions[index]);
+  // Links inside answers: the online store page, and in Georgian the warehouse guide on the blog.
+  const faqLinks: Partial<Record<number, ReactNode>> = {
+    2: en ? undefined : <p>დაწვრილებით: <PageLink to="/blog/sawyobis-martva-saqonlis-nashtebis-agricxva">საწყობისა და ნაშთების აღრიცხვის გზამკვლევი</PageLink>.</p>,
+    4: <p>{en ? "No online store yet? See " : "ონლაინ მაღაზია ჯერ არ გაქვთ? ნახეთ "}
+      <PageLink to="/industry/web/retail">{en ? "online store development" : "ონლაინ მაღაზიის დამზადება"}</PageLink>.</p>,
+  };
   const faqItems = faqOrder.map((index) => {
     const item = questions[index];
     const extraCopy = additionalFaqCopy[index];
-    return extraCopy ? {
+    const link = faqLinks[index];
+    return extraCopy || link ? {
       question: item.question,
-      answer: <div className="invento-faq-copy"><p>{item.answer}</p><p>{t(extraCopy)}</p></div>,
+      answer: <div className="invento-faq-copy"><p>{item.answer}</p>{extraCopy && <p>{t(extraCopy)}</p>}{link}</div>,
     } : item;
   });
 
@@ -127,7 +136,8 @@ export default function InventoLandingPage() {
       />
       <SiteNav consultationHref={trialUrl} activeLink={itHref} language={language} onLanguageToggle={toggleLanguage} />
       <main className="it-main">
-        <ServiceHero id="invento-hero-title" breadcrumbs={breadcrumbs} title="Invento WMS"
+        <ServiceHero id="invento-hero-title" breadcrumbs={breadcrumbs} title="Invento WMS."
+          subtitle={en ? "Inventory management software." : "მარაგების მართვის პროგრამა."}
           description={en
             ? "Manage stock and orders in one place. For online stores, sellers who take orders in chat, and shops tracking stock in Excel or notebooks."
             : "მარაგი და შეკვეთები ერთ სივრცეში, Excel-ისა და რვეულის ნაცვლად."}

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import type { Crumb } from "../../components/Breadcrumbs";
+import CallbackLink from "../../components/CallbackLink";
 import { ContactBlock } from "../../components/ui/ContactBlock";
 import { FaqSection } from "../../components/ui/FaqSection";
 import { IndustryPhoto, IndustryWidget } from "../../components/ui/IndustryShowcase";
@@ -39,6 +40,11 @@ export function WebIndustryContent({ slide, config, language, breadcrumbs, onLan
   const serviceLink = <span className="industry-service-link" aria-hidden="true">
     {ka ? "დეტალურად" : "Details"} <ArrowUpRight size={16} />
   </span>;
+  // The H1 is the industry name, except for stores: people search "ონლაინ მაღაზიის დამზადება"
+  // and the page ranked ~9-12 for it with "მაღაზიები" as the heading (Search Console, 2026-12).
+  const retail = slide.slug === "retail";
+  const heroTitle = retail ? (ka ? "ონლაინ მაღაზიის დამზადება" : "Online Store Development")
+    : breadcrumbs[breadcrumbs.length - 1].name;
   const faq = (ka ? config.faqKa : config.faqEn).map((item, index) => ({
     ...item, question: content.questions[language][index] ?? item.question,
   }));
@@ -47,7 +53,7 @@ export function WebIndustryContent({ slide, config, language, breadcrumbs, onLan
     <LightPage tone="web" className="web-industry" whatsappHref={whatsappHref}>
       <SiteNav consultationHref={whatsappHref} activeLink={itHref} language={language} onLanguageToggle={onLanguageToggle} />
       <main className="it-main">
-        <ServiceHero id="industry-title" breadcrumbs={breadcrumbs} title={breadcrumbs[breadcrumbs.length - 1].name}
+        <ServiceHero id="industry-title" breadcrumbs={breadcrumbs} title={heroTitle}
           description={slide.slug === "legal-finance"
             ? ka ? "ვებსაიტი გუნდისა და მომსახურებების საჩვენებლად, დახურული პორტალით დოკუმენტების გასაცვლელად."
               : "Your team, services and a private document portal."
@@ -142,6 +148,7 @@ export function WebIndustryContent({ slide, config, language, breadcrumbs, onLan
                 {content.pricingGuide && <p>{content.pricingGuide[language]}</p>}
                 <p>{ka ? "ფასები საორიენტაციოა. თანხის გადახდა ორ თანაბარ ნაწილად შეგიძლიათ."
                   : "Prices are estimates. You can pay in two equal installments."}</p>
+                {retail && ka && <p>დაწვრილებით: <PageLink to="/blog/online-magaziis-gaxsna-sakartveloshi-gzamkvlevi">როგორ გავხსნათ ონლაინ მაღაზია საქართველოში</PageLink>.</p>}
                 {config.packages.map((tier) => <div key={tier.nameEn}>
                   <h4>{ka ? tier.nameKa : tier.nameEn}</h4>
                   <p>{ka ? tier.descKa : tier.descEn}</p>
@@ -158,7 +165,9 @@ export function WebIndustryContent({ slide, config, language, breadcrumbs, onLan
             ))}
           </ul>
         </nav>
-        <ContactBlock whatsappHref={whatsappHref} language={language} />
+        <ContactBlock whatsappHref={whatsappHref} language={language}>
+          <CallbackLink product="web" className="it-callback" />
+        </ContactBlock>
       </main>
       <SiteFooter language={language} />
     </LightPage>

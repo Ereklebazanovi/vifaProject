@@ -237,18 +237,19 @@ const SEO: React.FC<SEOProps> = ({
     telephone: siteConfig.phone,
     priceRange: '$$',
     foundingDate: '2020',
+    // The office is in Rustavi; most clients are in Tbilisi, so both are service areas.
+    // Keep this in line with the Google Business Profile (service-area business, address hidden).
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Tbilisi',
-      addressRegion: 'Tbilisi',
+      addressLocality: 'Rustavi',
+      addressRegion: 'Kvemo Kartli',
       addressCountry: 'GE'
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 41.7151,
-      longitude: 44.8271
-    },
-    areaServed: { '@type': 'Country', name: 'Georgia' },
+    areaServed: [
+      { '@type': 'City', name: 'Tbilisi' },
+      { '@type': 'City', name: 'Rustavi' },
+      { '@type': 'Country', name: 'Georgia' }
+    ],
     sameAs: brandConfig.socialLinks,
     knowsAbout,
     hasOfferCatalog: offerCatalog,
