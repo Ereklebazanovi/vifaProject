@@ -17,7 +17,7 @@ import { SiteNav } from "../components/ui/SiteNav";
 import { WebPackageCard } from "../components/ui/WebCards";
 import { useLanguage } from "../contexts/LanguageContext";
 import { marketingBreadcrumbs, marketingHubHref } from "../data/marketingServices";
-import { useShorts } from "../hooks/useShorts";
+import { useShortsPortfolio } from "../hooks/useShorts";
 
 const productionFaq: Record<"ka" | "en", FAQItem[]> = {
   ka: [
@@ -88,9 +88,9 @@ const productionFaq: Record<"ka" | "en", FAQItem[]> = {
 
 const productionTranslations = {
   ka: {
-    "seo.title": "ფოტო და ვიდეო გადაღება | დრონით გადაღება",
+    "seo.title": "ფოტო და ვიდეო გადაღება ბიზნესისთვის",
     "seo.description":
-      "ფოტოსესიები, სარეკლამო ვიდეოები, რილსები და დრონით გადაღება ბრენდებისთვის. ფასს უფასო კონსულტაციაზე ვათანხმებთ.",
+      "ფოტოგადაღება, სარეკლამო ვიდეოები, რილსები და დრონით გადაღება ბიზნესისთვის. ნახეთ ჩვენი ნამუშევრები და მიიღეთ უფასო კონსულტაცია.",
     "seo.keywords":
       "ფოტო გადაღება, ვიდეო გადაღება, კომერციული ფოტოგრაფია, პროდუქტის ფოტო, რილსების გადაღება, სარეკლამო ვიდეო, დრონით გადაღება, აეროგადაღება, ვიდეო პროდუქცია, ფოტო სესია, vifa production",
 
@@ -214,12 +214,21 @@ const whatsappUrl =
 
 export default function Production() {
   const { currentLanguage: language, toggleLanguage } = useLanguage();
-  const shorts = useShorts();
+  const { ids: shorts, videos } = useShortsPortfolio();
   const ka = language === "ka";
   const translations: Record<string, string> = productionTranslations[language];
   const t = (key: string) => translations[key] ?? key;
-  const faqItems = productionFaq[language];
+  const baseQuestions = productionFaq[language];
   const breadcrumbItems = marketingBreadcrumbs(language, "production");
+
+  const faqItems = [
+    ...baseQuestions,
+    {
+      question: ka ? "რას მოიცავს გადაღების პროცესი?" : "What does production include?",
+      answer: t("intro"),
+    },
+    ...serviceKeys.map(key => ({ question: t(`question.${key}`), answer: t(`p.${key}`) })),
+  ];
 
   return (
     <MarketingPage tone="production" whatsappHref={whatsappUrl}>
@@ -228,6 +237,7 @@ export default function Production() {
         description={t("seo.description")}
         keywords={t("seo.keywords")}
         url="https://vifadigital.ge/services/production"
+        videos={videos}
         serviceSchema={{
           name: ka
             ? "ფოტო და ვიდეო გადაღება, დრონით (აერო) გადაღება"
@@ -268,16 +278,9 @@ export default function Production() {
           <p className="marketing-price-note">{t("section.pricingDesc")}</p>
         </section>
 
-        <MarketingGallery language={language} shorts={shorts} />
+        <MarketingGallery language={language} shorts={shorts} videos={videos} production />
 
-        <FaqSection title={ka ? "ხშირად დასმული კითხვები" : "Frequently asked questions"} items={[
-          ...faqItems,
-          {
-            question: ka ? "რას მოიცავს გადაღების პროცესი?" : "What does production include?",
-            answer: t("intro"),
-          },
-          ...serviceKeys.map(key => ({ question: t(`question.${key}`), answer: t(`p.${key}`) })),
-        ]} />
+        <FaqSection title={ka ? "ხშირად დასმული კითხვები" : "Frequently asked questions"} items={faqItems} />
         <OtherMarketingServices current="production" language={language} />
         <ContactBlock whatsappHref={whatsappUrl} language={language}>
           <CallbackLink product="production" className="it-callback" />

@@ -26,18 +26,6 @@
       "source": "/en/services/digital-advertising",
       "destination": "/en/services/advertising",
       "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "query", "key": "lang", "value": "en" }],
-      "destination": "/en",
-      "permanent": true
-    },
-    {
-      "source": "/:path((?!en$|en/|api/|studio|preview|blog|u/).+)",
-      "has": [{ "type": "query", "key": "lang", "value": "en" }],
-      "destination": "/en/:path",
-      "permanent": true
     }
   ],
   "trailingSlash": false,

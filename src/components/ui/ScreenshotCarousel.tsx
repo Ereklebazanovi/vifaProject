@@ -10,6 +10,7 @@ interface ScreenshotSlide {
   href: string;
   image: string;
   caption: string;
+  alt?: string;
   viewport?: ScreenshotViewport;
 }
 
@@ -39,11 +40,11 @@ export function ScreenshotCarousel({ slides, language, controlsLabel }: {
               {(showMoreImages ? slides : slides.slice(0, 1)).map((slide, position) => {
                 const onLoad = position === 0 ? undefined : () => markLoaded(slide.image);
                 return slide.viewport ? (
-                  <div key={slide.image} className="it-screenshot-crop-slide" data-active={index === position}>
-                    <ScreenshotDetail src={slide.image} viewport={slide.viewport} alt="" loading="eager" onLoad={onLoad} />
+                  <div key={slide.image} className="it-screenshot-crop-slide" aria-hidden={index !== position} data-active={index === position}>
+                    <ScreenshotDetail src={slide.image} viewport={slide.viewport} alt={slide.alt ?? slide.caption} loading="eager" onLoad={onLoad} />
                   </div>
                 ) : (
-                  <img key={slide.image} src={slide.image} alt="" width={1440} height={900}
+                  <img key={slide.image} src={slide.image} alt={slide.alt ?? slide.caption} aria-hidden={index !== position} width={1440} height={900}
                     loading="eager" decoding={position === 0 ? undefined : "async"} data-active={index === position} onLoad={onLoad} />
                 );
               })}

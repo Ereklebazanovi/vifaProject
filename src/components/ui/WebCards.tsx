@@ -40,7 +40,7 @@ export function WebProjectCard({ project, language, className = "" }: {
   return (
     <a href={project.href} target="_blank" rel="noopener noreferrer" title={opensLiveSite}
       className={`web-project ${className}`}>
-      <img src={project.image} alt="" width={1120} height={700} loading="lazy" decoding="async" />
+      <img src={project.image} alt={`${project.name} · ${project.category[language]}`} width={1120} height={700} loading="lazy" decoding="async" />
       <div className="web-project-label">
         <div><h3>{project.name}</h3><p>{project.category[language]}</p></div>
         <ArrowUpRight size={22} aria-hidden="true" />

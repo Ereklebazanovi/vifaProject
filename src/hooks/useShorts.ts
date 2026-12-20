@@ -1,29 +1,38 @@
 import { useEffect, useState } from "react";
+import { savedShorts, type ShortVideo } from "../data/shorts";
 
-const fallbackIds = [
-  "dtdveSrkuHs", "G_5WlElUwPA", "gDKBtcuyUCY", "-6gz2mUbBfs", "zwRbx0ilnTs", "hWko2KRtHdM",
-  "_HdtFWQZ_ac", "oDM6byVucLM", "1-fXww5ohHs", "51FJn5u8eCM",
-  "PRkEkx5KHc0", "HVErKyR78uc", "0l538cGGcQk",
-];
+const fallback = { ids: savedShorts.map(video => video.id), videos: savedShorts };
 
-export function useShorts() {
-  const [ids, setIds] = useState(fallbackIds);
+export function useShortsPortfolio() {
+  const [portfolio, setPortfolio] = useState(fallback);
 
   useEffect(() => {
     const request = new AbortController();
     fetch("/api/shorts", { signal: request.signal, headers: { Accept: "application/json" } })
       .then(response => response.ok ? response.json() : null)
-      .then((result: { ids?: unknown } | null) => {
-        if (!Array.isArray(result?.ids)) return;
-        const validIds = result.ids.filter((id): id is string =>
-          typeof id === "string" && /^[\w-]{11}$/.test(id));
-        if (validIds.length && !request.signal.aborted) setIds([...new Set(validIds)]);
+      .then((result: { ids?: unknown; videos?: ShortVideo[] } | null) => {
+        if (!Array.isArray(result?.ids) || request.signal.aborted) return;
+        const ids = [...new Set(result.ids.filter((id): id is string =>
+          typeof id === "string" && /^[\w-]{11}$/.test(id)))];
+        if (!ids.length) return;
+        const byId = new Map(savedShorts.map(video => [video.id, video]));
+        for (const video of result.videos ?? []) {
+          if (typeof video.title === "string" && video.title.trim() && Number.isFinite(Date.parse(video.uploadDate))) {
+            byId.set(video.id, video);
+          }
+        }
+        // Only mark up videos actually present in this gallery.
+        setPortfolio({ ids, videos: ids.flatMap(id => byId.get(id) ?? []) });
       })
       .catch(() => {
-        // Static builds can show the channel's saved portfolio IDs.
+        // Static builds can show the channel's saved portfolio.
       });
     return () => request.abort();
   }, []);
 
-  return ids;
+  return portfolio;
+}
+
+export function useShorts() {
+  return useShortsPortfolio().ids;
 }

@@ -1,3 +1,5 @@
+import { isValidElement, type ReactNode } from 'react';
+import type { ShortVideo } from '../data/shorts';
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../contexts/LanguageContext';
 import { siteConfig } from '../config/siteConfig';
@@ -6,16 +8,27 @@ import { hasEnglishVersion, localizedUrl, pathWithoutLanguage } from '../i18n/ro
 /** A single priced package: fixed `price` OR a `minPrice`/`maxPrice` range (GEL). */
 type OfferInput = { name: string; price?: number; minPrice?: number; maxPrice?: number; unitText?: string };
 
+// Rich FAQ answers include paragraphs, lists and links. Keep their visible text in JSON-LD.
+function answerText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(answerText).join('');
+  if (!isValidElement<{ children?: ReactNode }>(node)) return '';
+  const block = typeof node.type === 'string' && ['p', 'li', 'dt', 'dd', 'br'].includes(node.type);
+  return answerText(node.props.children) + (block ? '\n' : '');
+}
+
 interface SEOProps {
   title?: string;
+  appendBrand?: boolean;
   description?: string;
   keywords?: string;
   image?: string;
   url?: string;
   type?: 'website' | 'article' | 'service';
   structuredData?: object;
+  videos?: readonly ShortVideo[];
   /** Per-page FAQ — injects FAQPage schema (rich results in SERP). */
-  faq?: Array<{ question: string; answer: string }>;
+  faq?: Array<{ question: string; answer: ReactNode }>;
   /** Explicit breadcrumb trail. If omitted, a Home > Current trail is auto-built. */
   breadcrumbs?: Array<{ name: string; url: string }>;
   /** Per-page Service schema (name + description) for /services/* pages.
@@ -49,12 +62,14 @@ interface SEOProps {
 
 const SEO: React.FC<SEOProps> = ({
   title,
+  appendBrand = true,
   description,
   keywords,
   image,
   url,
   type = 'website',
   structuredData,
+  videos = [],
   faq,
   breadcrumbs,
   serviceSchema,
@@ -91,7 +106,7 @@ const SEO: React.FC<SEOProps> = ({
 
   // Google cuts titles near 60 characters: the brand suffix is added only when it still fits.
   const brandedTitle = title ? `${title} | ${siteName}` : '';
-  const fullTitle = title ? (brandedTitle.length <= 60 ? brandedTitle : title) : siteTitle;
+  const fullTitle = title ? (appendBrand && brandedTitle.length <= 60 ? brandedTitle : title) : siteTitle;
   const metaDescription = description || defaultDescription;
   const metaKeywords = keywords || brandConfig.defaultKeywords;
   const metaImage = image || brandConfig.defaultImage;
@@ -296,6 +311,16 @@ const SEO: React.FC<SEOProps> = ({
     }
     : null;
 
+  const videoNodes = videos.map(({ id, title, uploadDate }) => ({
+    '@type': 'VideoObject',
+    '@id': `https://www.youtube.com/shorts/${id}#video`,
+    name: title,
+    uploadDate,
+    thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    url: `https://www.youtube.com/shorts/${id}`,
+  }));
+
   const webPageNode = {
     '@type': type === 'article' ? 'Article' : 'WebPage',
     '@id': `${finalCanonicalUrl}#webpage`,
@@ -303,6 +328,7 @@ const SEO: React.FC<SEOProps> = ({
     name: fullTitle,
     description: metaDescription,
     isPartOf: { '@id': websiteId },
+    ...(videoNodes.length && { video: videoNodes.map(video => ({ '@id': video['@id'] })) }),
     inLanguage: isKa ? 'ka-GE' : 'en-US',
     ...(breadcrumbNode && { breadcrumb: { '@id': `${finalCanonicalUrl}#breadcrumb` } }),
     ...(type === 'article' && articleMeta && {
@@ -387,7 +413,7 @@ const SEO: React.FC<SEOProps> = ({
         mainEntity: faq.map((f) => ({
           '@type': 'Question',
           name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer }
+          acceptedAnswer: { '@type': 'Answer', text: answerText(f.answer).trim() }
         }))
       }
       : null;
@@ -401,6 +427,7 @@ const SEO: React.FC<SEOProps> = ({
       breadcrumbNode,
       serviceNode,
       softwareNode,
+      ...videoNodes,
       faqNode
     ].filter(Boolean)
   };
@@ -474,7 +501,7 @@ const SEO: React.FC<SEOProps> = ({
 
       {/* Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(structuredData || defaultStructuredData)}
+        {JSON.stringify(structuredData || defaultStructuredData).replaceAll('<', '\\u003c')}
       </script>
     </Helmet>
   );

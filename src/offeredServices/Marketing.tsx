@@ -14,7 +14,7 @@ import { SiteNav } from "../components/ui/SiteNav";
 import { useLanguage } from "../contexts/LanguageContext";
 import { marketingBreadcrumbs, marketingChannels, marketingHubHref, marketingServices, marketingWhatsappHref } from "../data/marketingServices";
 import type { MarketingLanguage, MarketingService } from "../data/marketingServices";
-import { useShorts } from "../hooks/useShorts";
+import { useShortsPortfolio } from "../hooks/useShorts";
 import { SocialMediaPackages } from "./SocialMediaPackages";
 import { useProductScene } from "../pages/preview/useProductScene";
 import { useServiceRotation } from "../pages/preview/useServiceRotation";
@@ -93,7 +93,7 @@ function MarketingHubCard({ service, language, rotation, shorts }: {
 export default function Marketing() {
   const { currentLanguage: language, toggleLanguage } = useLanguage();
   const ka = language === "ka";
-  const shorts = useShorts();
+  const { ids: shorts, videos } = useShortsPortfolio();
   const rotation = useServiceRotation(hubCardOrder);
   const faq = marketingFaq[language];
   const breadcrumbs = marketingBreadcrumbs(language);
@@ -101,6 +101,7 @@ export default function Marketing() {
   return (
     <MarketingPage whatsappHref={marketingWhatsappHref}>
       <SEO {...metadata[language]} url={`https://vifadigital.ge${marketingHubHref}`} breadcrumbs={breadcrumbs} faq={faq}
+        videos={videos}
         serviceSchema={{
           name: ka ? "ციფრული მარკეტინგი" : "Digital marketing",
           description: ka ? "სოციალური მედიის მართვა, ციფრული რეკლამა, ფოტო და ვიდეო გადაღება, ბრენდინგი და დიზაინი."
@@ -123,7 +124,7 @@ export default function Marketing() {
 
         <SocialMediaPackages language={language} whatsappHref={marketingWhatsappHref}
           title={ka ? "მარკეტინგის პაკეტები" : "Marketing packages"} />
-        <MarketingGallery language={language} shorts={shorts} />
+        <MarketingGallery language={language} shorts={shorts} videos={videos} />
 
         <section className="it-section it-col marketing-section" aria-labelledby="marketing-channels-title">
           <SectionHeading id="marketing-channels-title">{ka ? "ჩვენი არხები" : "Our channels"}</SectionHeading>

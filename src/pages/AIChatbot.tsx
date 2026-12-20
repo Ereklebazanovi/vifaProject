@@ -22,8 +22,8 @@ type T = (key: string) => string;
 // AI Chatbot Translations
 const aiChatbotTranslations = {
   ka: {
-    "seo.title": "ჩატბოტი და AI ბოტის დამზადება ბიზნესისთვის, 500₾-დან",
-    "seo.description": "AI ბოტის დამზადება: ჩატ ბოტი ქართულად პასუხობს 24/7 Messenger-ზე, Instagram-ზე, WhatsApp-სა და საიტზე, იღებს შეკვეთებს. 500₾-დან. სცადეთ დემო.",
+    "seo.title": "AI ბოტის დამზადება 500₾-დან — სცადეთ ჩატბოტი",
+    "seo.description": "AI ბოტის დამზადება 500₾-დან. ჩატბოტი ქართულად პასუხობს 24/7 და იღებს შეკვეთებს Messenger-ზე, Instagram-ზე, WhatsApp-სა და საიტზე. სცადეთ დემო.",
 
 
     "demo.title": "საუბრის დემო",
@@ -375,11 +375,12 @@ export default function AIChatbot() {
   const t: T = (key) => translations[key];
   const title = en ? "AI Chatbot for Your Business." : "AI ჩატბოტი თქვენი ბიზნესისთვის.";
   const breadcrumbs = itBreadcrumbs("chatbot", language);
-  const faqForSchema = [6, 1, 2, 3, 4, 5, 7].map((number) => {
+  const baseQuestions = [6, 1, 2, 3, 4, 5, 7].map((number) => {
     const key = `faq.q${number}`;
     return { question: t(`${key}.question`), answer: `${t(`${key}.answer`)} ${t(`${key}.details`)}`.trim() };
   });
-  const detailItems = [
+  const faqItems = [
+    ...baseQuestions,
     {
       question: en ? "What does the chatbot say to customers?" : "რას პასუხობს ჩატბოტი კლიენტებს?",
       answer: (
@@ -409,6 +410,7 @@ export default function AIChatbot() {
     <LightPage className="chatbot-service" tone="chatbot" whatsappHref={whatsappUrl}>
       <SEO
         title={t("seo.title")}
+        appendBrand={en}
         description={t("seo.description")}
         url="https://vifadigital.ge/services/ai-chatbot"
         serviceSchema={{
@@ -419,7 +421,7 @@ export default function AIChatbot() {
           offers: [{ name: "AI ჩატბოტის ინტეგრაცია (setup)", price: 500 }],
         }}
         breadcrumbs={breadcrumbs}
-        faq={faqForSchema}
+        faq={faqItems}
       />
       <SiteNav consultationHref={whatsappUrl} activeLink={itHref} language={language} onLanguageToggle={toggleLanguage} />
       <main className="it-main">
@@ -483,7 +485,7 @@ export default function AIChatbot() {
           </div>
         </section>
 
-        <FaqSection id="chatbot-faq" title={t("faq.title")} items={[...faqForSchema, ...detailItems]} />
+        <FaqSection id="chatbot-faq" title={t("faq.title")} items={faqItems} />
         <OtherItServices current="chatbot" language={language} />
         <ContactBlock whatsappHref={whatsappUrl} language={language}>
           <CallbackLink product="chatbot" className="it-callback" />

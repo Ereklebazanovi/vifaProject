@@ -7,7 +7,7 @@ export type WorkMedia =
   | { kind: "video"; src: string; poster: string; label: string }
   | { kind: "reel"; id: string; label: string };
 
-export type WorkSelection = { item: WorkMedia; trigger: HTMLButtonElement };
+export type WorkSelection = { item: WorkMedia; trigger: HTMLButtonElement | HTMLAnchorElement };
 
 export function WorkLightbox({ selection, language, onClose, playOnOpen = true }: {
   selection: WorkSelection;
@@ -59,7 +59,7 @@ export function WorkLightbox({ selection, language, onClose, playOnOpen = true }
           : item.kind === "video" ? (
             <video className="marketing-lightbox-video" src={item.src} poster={item.poster}
               aria-label={item.label} controls playsInline preload="metadata" />
-          ) : <iframe className="marketing-lightbox-video" title={item.label}
+          ) : <iframe loading="lazy" className="marketing-lightbox-video" title={item.label}
               src={`https://www.youtube-nocookie.com/embed/${item.id}?autoplay=${playOnOpen ? 1 : 0}&playsinline=1`}
               allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
       </div>

@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import type { ShortVideo } from "../../data/shorts";
 import foodPhotos from "../../data/galleries/food.json";
 import { foodPhoto } from "../../data/marketingMedia";
 import { SectionHeading } from "./SectionHeading";
@@ -9,23 +10,35 @@ type Language = "ka" | "en";
 
 // Marketing hub and production page since 2026-11-29: every short from the YouTube channel, then every
 // photo from the gallery, each in a row that scrolls sideways and opens full size on click.
-export function MarketingGallery({ language, shorts }: { language: Language; shorts: readonly string[] }) {
+export function MarketingGallery({ language, shorts, videos, production = false }: {
+  language: Language;
+  shorts: readonly string[];
+  videos: readonly ShortVideo[];
+  production?: boolean;
+}) {
   const ka = language === "ka";
   const [selection, setSelection] = useState<WorkSelection | null>(null);
-  const videoLabel = ka ? "ვიდეო" : "Video";
+  const titles = new Map(videos.map(video => [video.id, video.title]));
+  const videoHeading = production ? (ka ? "სარეკლამო ვიდეოები და რილსები" : "Advertising videos and reels") : (ka ? "ვიდეოები" : "Videos");
+  const photoHeading = production ? (ka ? "კომერციული ფოტოგრაფიის ნიმუშები" : "Commercial photography portfolio") : (ka ? "ფოტოები" : "Photos");
 
   return <>
     {shorts.length > 0 && (
-      <GalleryRow id="marketing-videos-title" title={ka ? "ვიდეოები" : "Videos"} language={language} kind="videos">
+      <GalleryRow id="marketing-videos-title" title={videoHeading} language={language} kind="videos">
         {shorts.map((id, index) => {
           const fallback = foodPhoto(index % 2 ? 12 : 9).srcSm;
+          const label = titles.get(id) ?? `YouTube Shorts · ${id}`;
           return <li key={id}>
-            <button type="button" className="marketing-gallery-item marketing-gallery-video" aria-haspopup="dialog"
-              aria-label={`${videoLabel} ${index + 1}`}
-              onClick={event => setSelection({ item: { kind: "reel", id, label: `${videoLabel} ${index + 1}` }, trigger: event.currentTarget })}>
+            <a href={`https://www.youtube.com/shorts/${id}`} className="marketing-gallery-item marketing-gallery-video"
+              aria-haspopup="dialog" aria-label={label} title={label}
+              onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                setSelection({ item: { kind: "reel", id, label }, trigger: event.currentTarget });
+              }}>
               {/* Shorts thumbnails are landscape with the vertical frame in the middle; a 9:16 cover crop shows that
                   frame. Older videos may only have hqdefault. */}
-              <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt="" loading="lazy" decoding="async"
+              <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt={label} loading="lazy" decoding="async"
                 onError={event => {
                   const image = event.currentTarget;
                   const src = image.getAttribute("src") ?? "";
@@ -33,12 +46,12 @@ export function MarketingGallery({ language, shorts }: { language: Language; sho
                   else if (src !== fallback) image.src = fallback;
                 }} />
               <span className="marketing-gallery-play" aria-hidden="true"><Play size={17} fill="currentColor" /></span>
-            </button>
+            </a>
           </li>;
         })}
       </GalleryRow>
     )}
-    <GalleryRow id="marketing-photos-title" title={ka ? "ფოტოები" : "Photos"} language={language} kind="photos">
+    <GalleryRow id="marketing-photos-title" title={photoHeading} language={language} kind="photos">
       {foodPhotos.map(photo => {
         const label = ka ? photo.altKa : photo.altEn;
         return <li key={photo.src}>

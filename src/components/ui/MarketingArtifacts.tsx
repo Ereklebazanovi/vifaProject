@@ -86,11 +86,13 @@ export function MarketingArtifact({ kind, language, photo }: {
       </div>;
     case "photo":
       return <div className="marketing-photo-preview">
-        {(photo ? [photo] : photoPair.map(item => item.srcSm)).map(src => <img key={src} src={src} alt="" loading="lazy" />)}
+        {photo ? <img src={photo} alt="" loading="lazy" /> : photoPair.map(item => (
+          <img key={item.srcSm} src={item.srcSm} alt={ka ? item.altKa : item.altEn} loading="lazy" />
+        ))}
       </div>;
     case "reel":
       return <div className="marketing-reel-preview">
-        <img src={foodReelPoster} alt="" loading="lazy" />
+        <img src={foodReelPoster} alt={ka ? "კერძების მომზადების ვიდეო" : "Food preparation reel"} loading="lazy" />
         <span><Film size={15} /><i /><i /><i /></span>
       </div>;
     case "aerial":

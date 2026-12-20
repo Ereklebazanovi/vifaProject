@@ -1,36 +1,29 @@
 // GET /api/shorts -> returns the latest YouTube Shorts video IDs from @vifadigital2
 // Uses YouTube's official Shorts playlist RSS feed (UUSH...) + /@vifadigital2/shorts tab.
+import { savedShorts, type ShortVideo } from "../src/data/shorts.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 const SHORTS_PLAYLIST_RSS =
   "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHh4MvPiQLRoZc3TO9Smkjuw";
 const SHORTS_TAB_URL = "https://www.youtube.com/@vifadigital2/shorts";
 
-const FALLBACK_SHORTS = [
-  "dtdveSrkuHs",
-  "G_5WlElUwPA",
-  "gDKBtcuyUCY",
-  "-6gz2mUbBfs",
-  "zwRbx0ilnTs",
-  "hWko2KRtHdM",
-  "_HdtFWQZ_ac",
-  "oDM6byVucLM",
-  "1-fXww5ohHs",
-  "51FJn5u8eCM",
-  "PRkEkx5KHc0",
-  "HVErKyR78uc",
-  "0l538cGGcQk",
-];
+const FALLBACK_SHORTS = savedShorts.map(video => video.id);
 
-async function fetchFromRss(): Promise<string[]> {
+async function fetchFromRss(): Promise<ShortVideo[]> {
   const res = await fetch(SHORTS_PLAYLIST_RSS, {
     headers: { "User-Agent": "Mozilla/5.0" },
   });
   if (!res.ok) return [];
   const xml = await res.text();
-  return [...xml.matchAll(/<yt:videoId>([a-zA-Z0-9_-]{11})<\/yt:videoId>/g)].map(
-    (m) => m[1]
-  );
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(([, entry]) => {
+    const id = entry.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
+    const title = entry.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim()
+      .replaceAll("&quot;", '"').replaceAll("&apos;", "'")
+      .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+    const uploadDate = entry.match(/<published>([^<]+)<\/published>/)?.[1];
+    return id && title && uploadDate && Number.isFinite(Date.parse(uploadDate))
+      ? [{ id, title, uploadDate }] : [];
+  });
 }
 
 async function fetchFromShortsTab(): Promise<string[]> {
@@ -54,10 +47,10 @@ export default async function handler(_req: IncomingMessage, res: ServerResponse
       fetchFromShortsTab(),
     ]);
 
-    const rssIds = rssRes.status === "fulfilled" ? rssRes.value : [];
+    const videos = rssRes.status === "fulfilled" ? rssRes.value : [];
     const tabIds = tabRes.status === "fulfilled" ? tabRes.value : [];
 
-    const combined = [...new Set([...rssIds, ...tabIds])];
+    const combined = [...new Set([...videos.map(video => video.id), ...tabIds])];
     const ids = combined.length > 0 ? combined : FALLBACK_SHORTS;
 
     res.statusCode = 200;
@@ -66,7 +59,7 @@ export default async function handler(_req: IncomingMessage, res: ServerResponse
       "Cache-Control",
       "public, s-maxage=900, stale-while-revalidate=3600"
     );
-    res.end(JSON.stringify({ ids }));
+    res.end(JSON.stringify({ ids, videos }));
   } catch {
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");

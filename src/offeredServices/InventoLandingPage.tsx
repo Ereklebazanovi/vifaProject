@@ -95,14 +95,13 @@ export default function InventoLandingPage() {
   const breadcrumbs = itBreadcrumbs("invento", language);
   const questions = inventoFaq[language];
   const faqOrder = [1, 0, 2, 3, 4, 5, 6, 7, 8];
-  const faqForSchema = faqOrder.map((index) => questions[index]);
   // Links inside answers: the online store page, and in Georgian the warehouse guide on the blog.
   const faqLinks: Partial<Record<number, ReactNode>> = {
     2: en ? undefined : <p>დაწვრილებით: <PageLink to="/blog/sawyobis-martva-saqonlis-nashtebis-agricxva">საწყობისა და ნაშთების აღრიცხვის გზამკვლევი</PageLink>.</p>,
     4: <p>{en ? "No online store yet? See " : "ონლაინ მაღაზია ჯერ არ გაქვთ? ნახეთ "}
       <PageLink to="/industry/web/retail">{en ? "online store development" : "ონლაინ მაღაზიის დამზადება"}</PageLink>.</p>,
   };
-  const faqItems = faqOrder.map((index) => {
+  const baseQuestions = faqOrder.map((index) => {
     const item = questions[index];
     const extraCopy = additionalFaqCopy[index];
     const link = faqLinks[index];
@@ -111,6 +110,22 @@ export default function InventoLandingPage() {
       answer: <div className="invento-faq-copy"><p>{item.answer}</p>{extraCopy && <p>{t(extraCopy)}</p>}{link}</div>,
     } : item;
   });
+
+  const faqItems = [
+    ...baseQuestions,
+    {
+      question: en ? "How do I manage team access?" : "როგორ ვმართავ გუნდის წვდომას?",
+      answer: t("feature4.desc"),
+    },
+    {
+      question: en ? "How do courier labels work?" : "როგორ დავბეჭდო საკურიერო ეტიკეტი?",
+      answer: t("feature2.desc"),
+    },
+    {
+      question: en ? "What is included in the online store bundle?" : "რა შედის ონლაინ მაღაზიის პაკეტში?",
+      answer: [1, 2, 3, 4, 5].map((number) => t(`plan3.f${number}`)).join(" · "),
+    },
+  ];
 
   return (
     <LightPage className="invento-service" tone="invento" whatsappHref={trialUrl}>
@@ -132,7 +147,7 @@ export default function InventoLandingPage() {
           ],
         }}
         breadcrumbs={breadcrumbs}
-        faq={faqForSchema}
+        faq={faqItems}
       />
       <SiteNav consultationHref={trialUrl} activeLink={itHref} language={language} onLanguageToggle={toggleLanguage} />
       <main className="it-main">
@@ -151,6 +166,7 @@ export default function InventoLandingPage() {
           <ScreenshotCarousel language={language} controlsLabel={en ? "Invento demo screenshots" : "Invento-ს დემოს ეკრანები"}
             slides={screenshots.map(({ file, label }) => ({
               image: inventoScreenshots[file], href: demoUrl, name: label[language], caption: label[language],
+              alt: `Invento WMS: ${label[language]}`,
               viewport: file === "orders" ? inventoOrderOverview : undefined,
             }))} />
         </ServiceHero>
@@ -191,21 +207,7 @@ export default function InventoLandingPage() {
           </div>
         </section>
 
-        <FaqSection id="invento-faq" title={en ? "Frequently asked questions" : "ხშირად დასმული კითხვები"} items={[
-          ...faqItems,
-          {
-            question: en ? "How do I manage team access?" : "როგორ ვმართავ გუნდის წვდომას?",
-            answer: t("feature4.desc"),
-          },
-          {
-            question: en ? "How do courier labels work?" : "როგორ დავბეჭდო საკურიერო ეტიკეტი?",
-            answer: t("feature2.desc"),
-          },
-          {
-            question: en ? "What is included in the online store bundle?" : "რა შედის ონლაინ მაღაზიის პაკეტში?",
-            answer: [1, 2, 3, 4, 5].map((number) => t(`plan3.f${number}`)).join(" · "),
-          },
-        ]} />
+        <FaqSection id="invento-faq" title={en ? "Frequently asked questions" : "ხშირად დასმული კითხვები"} items={faqItems} />
         <OtherItServices current="invento" language={language} />
         <ContactBlock whatsappHref={trialUrl} language={language}>
           <CallbackLink product="wms" className="it-callback" />

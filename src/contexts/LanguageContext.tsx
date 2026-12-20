@@ -23,9 +23,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
   const navigate = useNavigate();
   const currentLanguage = languageOfPath(pathname);
 
-  // Old links with ?lang=en open the /en address (vercel.json does the same with a 301,
-  // but Vercel keeps the query, so the leftover ?lang=en is dropped here on /en pages too;
-  // otherwise the ქა button would land on /page?lang=en and bounce back to English).
+  // Match the server redirect for client-side navigation and local previews.
   useEffect(() => {
     const params = new URLSearchParams(search);
     if (params.get("lang") !== "en" || !hasEnglishVersion(pathname)) return;

@@ -91,9 +91,9 @@ const webDevFaq: Record<"ka" | "en", FAQItem[]> = {
 
 const webDevTranslations = {
   ka: {
-    "seo.webdev.title": "საიტის დამზადება 500₾-დან, ონლაინ მაღაზია 1400₾-დან",
+    "seo.webdev.title": "ვებ საიტის დამზადება 500₾-დან",
     "seo.webdev.description":
-      "ვებ საიტის დამზადება და შექმნა 500₾-დან: სავიზიტო და კორპორატიული საიტი მართვის პანელით. ონლაინ მაღაზია 1400₾-დან. SEO ოპტიმიზაცია და SSL.",
+      "ვებ საიტის დამზადება 500₾-დან და ონლაინ მაღაზიის შექმნა 1400₾-დან. სავიზიტო და კორპორატიული საიტები მართვის პანელით, SEO ოპტიმიზაციითა და SSL-ით.",
     "webdev.hero.overline": "ვებ დეველოპმენტი",
     "webdev.hero.main_title": "ვებსაიტის დამზადება თქვენი ბიზნესისთვის.",
     "webdev.hero.description": "ვქმნით პრემიუმ კლასის ვებგვერდებს და E-commerce პლატფორმებს, რომლებიც ზრდის თქვენს გაყიდვებს.",
@@ -115,7 +115,7 @@ const webDevTranslations = {
     "webdev.pricing.ai.feature3": "ქართული ენის მხარდაჭერა",
     "webdev.pricing.ai.feature4": "რეალურ დროში რედაქტირება",
     "webdev.pricing.ai.feature5": "დეტალური ანალიტიკა",
-    "webdev.pricing.ecommerce.title": "ონლაინ მაღაზია",
+    "webdev.pricing.ecommerce.title": "ონლაინ მაღაზიის შექმნა",
     "webdev.pricing.ecommerce.description": "მიიღეთ შეკვეთები და გადახდები ონლაინ.",
     "webdev.pricing.ecommerce.price": "1400 ₾-დან",
     "webdev.pricing.ecommerce.feature1": "ქართული ბანკების გადახდის სისტემები",
@@ -222,12 +222,23 @@ export default function WebDev() {
   const language = en ? "en" : "ka";
   const translations: Record<string, string> = webDevTranslations[language];
   const t = (key: string) => translations[key] ?? key;
-  const faqItems = webDevFaq[language];
+  const baseQuestions = webDevFaq[language];
   const details = en ? englishDetails : [
     { question: "რას მოიცავს ვებსაიტის დამზადება?", answer: t("webdev.content.intro") },
     ...[1, 2, 3].map((n) => ({ question: t("webdev.content.question_" + n), answer: t("webdev.content.p_" + n) })),
   ];
   const breadcrumbItems = itBreadcrumbs("web", language);
+
+  const faqItems = [
+    ...baseQuestions,
+    ...details,
+    {
+      question: en ? "What does the AI chatbot package include?" : "რას მოიცავს AI ჩატბოტის პაკეტი?",
+      answer: <ul className="web-faq-list">{[1, 2, 3, 4, 5].map((num) => (
+        <li key={num}>{t("webdev.pricing.ai.feature" + num)}</li>
+      ))}</ul>,
+    },
+  ];
 
   return (
     <LightPage className="web-service" tone="web" whatsappHref={whatsappUrl}>
@@ -307,12 +318,7 @@ export default function WebDev() {
 
         <IndustryCarousel language={language} />
         <FaqSection id="web-faq" title={en ? "Frequently asked questions" : "ხშირად დასმული კითხვები"}
-          items={[...faqItems, ...details, {
-            question: en ? "What does the AI chatbot package include?" : "რას მოიცავს AI ჩატბოტის პაკეტი?",
-            answer: <ul className="web-faq-list">{[1, 2, 3, 4, 5].map((num) => (
-              <li key={num}>{t("webdev.pricing.ai.feature" + num)}</li>
-            ))}</ul>,
-          }]} />
+          items={faqItems} />
         <OtherItServices current="web" language={language} />
         <ContactBlock whatsappHref={whatsappUrl} language={language}>
           <CallbackLink product="web" className="it-callback" />
