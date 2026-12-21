@@ -16,7 +16,7 @@
 //   DEMO_AI_BASE_URL  OpenAI-compatible endpoint; default is Google Gemini's
 //                     (https://generativelanguage.googleapis.com/v1beta/openai). Groq: https://api.groq.com/openai/v1
 //   DEMO_AI_REASONING optional reasoning_effort to send (e.g. "none" or "low") for models that think first
-//   DEMO_PER_VISITOR  messages one visitor may send per day (default 8)
+//   DEMO_PER_VISITOR  messages one visitor may send per day (default 20: a business owner trying it asks 10-15)
 //   DEMO_PER_DAY      messages all visitors together may send per day (default 100)
 //   FIREBASE_SERVICE_ACCOUNT  already set for /api/lead; used here to count messages
 //
@@ -37,7 +37,7 @@ type Turn = { role: "user" | "assistant"; content: string };
 const ALLOWED_HOSTS = ["vifadigital.ge", "www.vifadigital.ge", "localhost"];
 const MAX_TURNS = 24;
 const MAX_CHARS = 600;
-const PER_VISITOR = Number(process.env.DEMO_PER_VISITOR) || 8;
+const PER_VISITOR = Number(process.env.DEMO_PER_VISITOR) || 20;
 const PER_DAY = Number(process.env.DEMO_PER_DAY) || 100;
 const FREE_TIMEOUT_MS = Number(process.env.DEMO_AI_TIMEOUT_MS) || 4000;
 const FALLBACK_MONTHLY_USD = Number(process.env.DEMO_FALLBACK_MONTHLY_USD) || 1;
