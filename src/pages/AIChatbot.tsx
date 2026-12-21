@@ -1,6 +1,6 @@
 import { ArrowDown, BookOpen, Check, MessageSquare, Package, Pencil } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { FaFacebookMessenger, FaGlobe, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookMessenger, FaGlobe, FaInstagram } from "react-icons/fa";
 import SEO from "../components/SEO";
 import CallbackLink from "../components/CallbackLink";
 import { ContactBlock } from "../components/ui/ContactBlock";
@@ -23,7 +23,7 @@ type T = (key: string) => string;
 const aiChatbotTranslations = {
   ka: {
     "seo.title": "AI ბოტის დამზადება 500₾-დან — სცადეთ ჩატბოტი",
-    "seo.description": "AI ბოტის დამზადება 500₾-დან. ჩატბოტი ქართულად პასუხობს 24/7 და იღებს შეკვეთებს Messenger-ზე, Instagram-ზე, WhatsApp-სა და საიტზე. სცადეთ დემო.",
+    "seo.description": "AI ბოტის დამზადება 500₾-დან. ჩატბოტი ქართულად პასუხობს 24/7 და იღებს შეკვეთებს Messenger-ზე, Instagram-სა და საიტზე. სცადეთ დემო.",
 
 
     "demo.title": "საუბრის დემო",
@@ -82,7 +82,6 @@ const aiChatbotTranslations = {
 
     "platforms.update": "ფასს ერთხელ ცვლით და ყველა არხზე ერთნაირად იცვლება.",
     "platform.facebook.name": "Messenger",
-    "platform.whatsapp.name": "WhatsApp",
     "platform.instagram.name": "Instagram",
     "platform.web.name": "ვებსაიტი",
 
@@ -98,7 +97,7 @@ const aiChatbotTranslations = {
     "pricing.investment.price": "500₾-დან",
     "pricing.investment.priceNote": "ერთჯერადი საფასური.",
     "pricing.investment.feature1": "AI-ის მომზადება თქვენი ბიზნესისთვის",
-    "pricing.investment.feature2": "ოთხივე არხთან დაკავშირება",
+    "pricing.investment.feature2": "Messenger-თან, Instagram-თან და საიტთან დაკავშირება",
     "pricing.investment.feature3": "მართვის პანელი",
 
     "pricing.monthly.title": "ყოველთვიურად",
@@ -154,7 +153,7 @@ const aiChatbotTranslations = {
   },
   en: {
     "seo.title": "AI Chatbot for Business",
-    "seo.description": "AI chatbots for Messenger, Instagram, WhatsApp and websites. Answers customers in Georgian and English 24/7. From 500 ₾.",
+    "seo.description": "AI chatbots for Messenger, Instagram and websites. Answers customers in Georgian and English 24/7. From 500 ₾.",
 
 
     "demo.title": "Chat demo",
@@ -213,7 +212,6 @@ const aiChatbotTranslations = {
 
     "platforms.update": "Change a price once and it updates across every channel.",
     "platform.facebook.name": "Messenger",
-    "platform.whatsapp.name": "WhatsApp",
     "platform.instagram.name": "Instagram",
     "platform.web.name": "Website",
 
@@ -229,7 +227,7 @@ const aiChatbotTranslations = {
     "pricing.investment.price": "From 500₾",
     "pricing.investment.priceNote": "One-time fee.",
     "pricing.investment.feature1": "AI setup for your business",
-    "pricing.investment.feature2": "Connection to all four channels",
+    "pricing.investment.feature2": "Connection to Messenger, Instagram and your website",
     "pricing.investment.feature3": "Admin dashboard",
 
     "pricing.monthly.title": "Monthly",
@@ -290,7 +288,6 @@ const whatsappUrl = "https://wa.me/995557624243?text=გამარჯობა
 const chatChannels = [
   { key: "facebook", Icon: FaFacebookMessenger, color: "#0084ff" },
   { key: "instagram", Icon: FaInstagram, color: "#cc3065" },
-  { key: "whatsapp", Icon: FaWhatsapp, color: "#128466" },
 ] as const;
 const heroChannels = [...chatChannels, { key: "web", Icon: FaGlobe, color: "#594e97" }] as const;
 
@@ -300,7 +297,7 @@ const inboxRows = [
   { channel: heroChannels[0], time: "23:48", ka: "შეკვეთა გავაკეთე, როდის მომივა?", en: "I placed an order, when will it arrive?" },
   { channel: heroChannels[1], time: "02:15", ka: "ბათუმში მიტანა გაქვთ?", en: "Do you deliver to Batumi?" },
   { channel: heroChannels[2], time: "08:05", ka: "ბარათით გადახდა შეიძლება?", en: "Can I pay by card?" },
-  { channel: heroChannels[3], time: "21:30", ka: "Do you deliver on weekends?", en: "Do you deliver on weekends?", lang: "en" },
+  { channel: heroChannels[1], time: "21:30", ka: "Do you deliver on weekends?", en: "Do you deliver on weekends?", lang: "en" },
   { channel: heroChannels[0], time: "13:20", ka: "კომპანიაზე ინვოისს გამოწერთ?", en: "Can you invoice a company?" },
 ] as const;
 const usageBands = ["small", "medium", "large"] as const;

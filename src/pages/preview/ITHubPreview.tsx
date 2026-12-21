@@ -82,8 +82,8 @@ export default function ITHubPreview() {
       <SEO
         title={ka ? "IT მომსახურება: ვებსაიტები, AI ჩატბოტი და მართვის სისტემები" : "IT services: websites, AI chatbots and business software"}
         description={ka
-          ? "ვებსაიტები და ონლაინ მაღაზიები, AI ჩატბოტი Messenger-ში, Instagram-სა და WhatsApp-ში, Invento WMS მარაგებისთვის და LineUp სპორტული აკადემიებისთვის."
-          : "Websites and online stores, an AI chatbot for Messenger, Instagram and WhatsApp, Invento WMS for stock and LineUp for sports academies. Free consultation."}
+          ? "ვებსაიტები და ონლაინ მაღაზიები, AI ჩატბოტი Messenger-ში, Instagram-სა და საიტზე, Invento WMS მარაგებისთვის და LineUp სპორტული აკადემიებისთვის."
+          : "Websites and online stores, an AI chatbot for Messenger, Instagram and websites, Invento WMS for stock and LineUp for sports academies. Free consultation."}
         url="https://vifadigital.ge/it"
         breadcrumbs={[
           { name: ka ? "მთავარი" : "Home", url: "https://vifadigital.ge/" },

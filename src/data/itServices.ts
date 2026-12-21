@@ -24,13 +24,13 @@ export const itServices = {
     ka: {
       title: "AI ჩატბოტი",
       body: "კლიენტებს ქართულად პასუხობს 24/7 და იღებს შეკვეთებსა და ჯავშნებს.",
-      eyebrow: "Messenger · Instagram · WhatsApp · ვებსაიტი",
+      eyebrow: "Messenger · Instagram · ვებსაიტი",
       facts: "500 ₾-დან · 7-14 სამუშაო დღე",
     },
     en: {
       title: "AI Chatbot",
       body: "Answers customers in Georgian 24/7 and takes orders and bookings.",
-      eyebrow: "Messenger · Instagram · WhatsApp · Website",
+      eyebrow: "Messenger · Instagram · Website",
       facts: "From 500 ₾ · 7-14 business days",
     },
   },

@@ -10,7 +10,7 @@ VIFA Digital (ვიფა დიჯიტალ) is a Georgian digital agency s
 - [Digital Marketing / ციფრული მარკეტინგი](https://vifadigital.ge/services/marketing): Social media management, advertising on Facebook, Instagram and Google, photo and video production, and branding. Advertising and branding are priced on consultation.
 - [Social Media Management](https://vifadigital.ge/services/social-media#packages): Core 1000 ₾, Growth 1500 ₾ and Scale 2000 ₾ per month. Social media management for industry pages starts at 1000 ₾ per month.
 - [Photo and Video Production / ფოტო და ვიდეო გადაღება](https://vifadigital.ge/services/production): Commercial photography, product photos, advertising videos, reels and drone footage. Pricing on consultation.
-- [AI Chatbot / AI ჩატბოტი](https://vifadigital.ge/services/ai-chatbot): AI chatbot development and integration for Facebook, Instagram, and WhatsApp. 24/7 automated customer support and lead generation, with Georgian language support. From 500₾.
+- [AI Chatbot / AI ჩატბოტი](https://vifadigital.ge/services/ai-chatbot): AI chatbot development and integration for Facebook Messenger, Instagram and websites. 24/7 automated customer support and lead generation, with Georgian language support. From 500₾.
 - [Invento WMS / საწყობის პროგრამა](https://vifadigital.ge/inventowms): Warehouse and inventory management software for online and retail businesses. Inventory sync, order management, courier labels, and reporting. Subscription from 79₾ per month.
 
 ## Industry-specific website development
