@@ -22,7 +22,7 @@ type T = (key: string) => string;
 // AI Chatbot Translations
 const aiChatbotTranslations = {
   ka: {
-    "seo.title": "AI ბოტის დამზადება 500₾-დან — სცადეთ ჩატბოტი",
+    "seo.title": "AI ბოტის დამზადება 500₾-დან: სცადეთ ჩატბოტი",
     "seo.description": "AI ბოტის დამზადება 500₾-დან. ჩატბოტი ქართულად პასუხობს 24/7 და იღებს შეკვეთებს Messenger-ზე, Instagram-სა და საიტზე. სცადეთ დემო.",
 
 
